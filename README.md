@@ -11,6 +11,7 @@ python3 -m http.server 8000
 ## Files
 
 - `index.html`: the whole site (HTML, CSS and a little vanilla JS); all visuals are built in code
+- The hero's 3D scene uses [Three.js](https://threejs.org) 0.160 loaded from jsDelivr, so it needs no install. It pauses when scrolled off screen and holds still for visitors who turn off motion.
 - `squircle.css`, `squircle.js`: continuous-curve (squircle) corners, with a JS fallback for browsers without `corner-shape`
 
 ## Notes
