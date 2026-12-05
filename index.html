@@ -73,11 +73,9 @@ p{text-wrap:pretty}
 .hero p.sub{margin-top:20px;max-width:470px;font-size:17px}
 .hero .btn{margin-top:30px}
 .stage{position:relative;--c:#1F6FEB}
-.panel{--sq-r:30px;position:relative;overflow:hidden;padding:clamp(28px,3.6vw,52px) clamp(22px,3vw,44px);background:var(--c);transition:background .5s var(--ease)}
-.panel .stripes{--stripe:rgba(255,255,255,.26)}
-.panel .pa{right:0;top:0;width:52%;height:62%;-webkit-mask-image:linear-gradient(200deg,#000,transparent 70%);mask-image:linear-gradient(200deg,#000,transparent 70%)}
-.panel .pb{left:0;bottom:0;width:46%;height:42%;-webkit-mask-image:linear-gradient(20deg,#000,transparent 70%);mask-image:linear-gradient(20deg,#000,transparent 70%)}
-.hero-card{--sq-r:18px;position:relative;min-height:var(--hc-h,0px);background:#fff;padding:18px 18px 16px;box-shadow:0 30px 60px -28px rgba(20,40,80,.45),0 2px 6px rgba(20,40,80,.06);transition:opacity .35s var(--ease),transform .5s var(--ease)}
+.panel{--sq-r:30px;position:relative;overflow:hidden;padding:14px;background:var(--c);transition:background .5s var(--ease)}
+.hero-card{--sq-r:18px;position:relative;font-size:15px;padding:24px 24px 20px !important;min-height:var(--hc-h,0px);background:#fff;padding:18px 18px 16px;box-shadow:0 30px 60px -28px rgba(20,40,80,.45),0 2px 6px rgba(20,40,80,.06);transition:opacity .35s var(--ease),transform .5s var(--ease)}
+.hero-card .hc-head b{font-size:18px}.hero-card .hc-head small{font-size:13px}.hero-card .msg{font-size:14.5px;padding:12px 15px;margin-top:10px}.hero-card .node{font-size:14px;padding:12px 14px}.hero-card .hc-foot{font-size:13px}.hero-card .kpi strong{font-size:28px}.hero-card .bars{height:104px}
 .hero-card.out{opacity:0;transform:translateY(10px)}
 .hc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .hc-head b{font:700 16px/1.2 var(--display);color:var(--char)}
@@ -103,7 +101,7 @@ p{text-wrap:pretty}
 .bars{display:flex;align-items:flex-end;gap:6px;height:76px;margin-top:12px}
 .bars i{flex:1;background:#DCE6F8;border-radius:4px 4px 0 0}
 .bars i.on{background:var(--blue)}
-.caption{display:flex;gap:clamp(18px,2.2vw,30px);margin-top:24px;align-items:baseline}
+.caption{display:flex;justify-content:center;gap:clamp(18px,2.2vw,30px);margin-top:24px;align-items:baseline}
 .caption button{border:0;background:none;padding:0;cursor:pointer;font:700 clamp(22px,2.2vw,30px)/1 var(--display);color:#C8CCD3;transition:color .35s var(--ease),transform .35s var(--ease)}
 .caption button[aria-selected="true"]{color:var(--c)}
 .caption button:hover{color:var(--ink-2)}
@@ -293,7 +291,8 @@ footer{border-top:1px solid var(--line);padding:52px 0 0;background:#fff}
   .fgrid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
-  .panel{padding:16px}
+  .panel{--sq-r:24px;padding:10px}
+  .hero-card{padding:18px 16px 16px !important}
     .caption{gap:18px}.caption button{font-size:22px}
   .glass{padding:28px 22px}.tools{justify-content:center}
   .seg{display:flex;flex-direction:column;width:100%}.seg button{width:100%}
@@ -360,7 +359,7 @@ footer{border-top:1px solid var(--line);padding:52px 0 0;background:#fff}
     <a class="btn sq rise d3" href="#talk">Get in touch<span class="tile sq"><i data-i="arrow-up-right"></i></span></a>
   </div>
   <div class="stage rise d2" aria-label="Examples of what Brain Works builds">
-    <div class="panel sq" id="tile"><span class="stripes pa"></span><span class="stripes pb"></span>
+    <div class="panel sq" id="tile">
       <div class="hero-card sq" id="hcard" aria-live="polite"></div>
     </div>
     <div class="caption" role="tablist" aria-label="Show an example">
