@@ -292,6 +292,7 @@ footer{border-top:1px solid var(--line);padding:52px 0 0;background:#fff}
 @keyframes rise{to{opacity:1;transform:none}}
 
 @media (max-width:1020px){
+  .stage{display:none}
   .links,.top .btn-out{display:none}.menu-btn{display:grid}
   .hero{grid-template-columns:1fr;min-height:0;padding-top:28px}
   .show{grid-template-columns:1fr}.show-vis{min-height:0}
@@ -317,7 +318,7 @@ footer{border-top:1px solid var(--line);padding:52px 0 0;background:#fff}
   .fgrid{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .stage{height:380px}  /* hero: plain stacked layout, no floating tile, tabs above the card, fixed height so rotation never jumps */
+
   /* decorative stripe fields look broken at this width */
   .band .stripes,.story > .stripes,.show-vis .stripes,.final .stripes{display:none}
   .band{padding:40px 0}
@@ -633,7 +634,10 @@ paint(document);
 <script type="module">
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-(function(){
+const mq=matchMedia('(max-width:1020px)');let started=false;
+function start(){if(started||mq.matches)return;started=true;init()}
+mq.addEventListener('change',start);start();
+function init(){
 const stage=document.querySelector('.stage'),canvas=document.getElementById('orb');
 if(!stage||!canvas)return;
 let renderer;
@@ -697,7 +701,7 @@ function frame(t){
 function loop(){if(running)return;running=true;const tick=()=>{if(!visible){running=false;return}frame(clock.getElapsedTime());requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!reduce)loop()}).observe(stage);
 frame(reduce?0.8:0);if(!reduce)loop();
-})();
+}
 </script>
 </body>
 </html>
