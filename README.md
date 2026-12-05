@@ -10,8 +10,8 @@ python3 -m http.server 8000
 
 ## Files
 
-- `index.html`: the whole site (HTML, CSS and a little vanilla JS); all visuals are built in code
-- The hero's 3D object (a glossy blue brain, generated in code from noise, no model file) uses [Three.js](https://threejs.org) 0.160 loaded from jsDelivr, so it needs no install. It pauses when scrolled off screen and holds still for visitors who turn off motion.
+- `index.html`: the whole site (HTML, CSS and a little vanilla JS)
+- `img/brain.webp` / `img/brain.png`: the hero brain image, supplied by the Brain Works team. If it came from a stock or AI-image site, make sure its licence allows commercial use. It's hidden on phones and floats gently on desktop.
 - `squircle.css`, `squircle.js`: continuous-curve (squircle) corners, with a JS fallback for browsers without `corner-shape`
 
 ## Notes
