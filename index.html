@@ -72,12 +72,18 @@ p{text-wrap:pretty}
 .hero h1{font-size:clamp(38px,4.1vw,56px);line-height:1.12}
 .hero p.sub{margin-top:20px;max-width:470px;font-size:17px}
 .hero .btn{margin-top:30px}
-.stage{position:relative;height:clamp(420px,42vw,540px)}
-.stage .s1{left:2%;top:4%;width:22%;height:46%}
-.stage .s2{right:0;top:0;width:24%;height:30%;opacity:.6}
-.stage .s3{left:24%;bottom:12%;width:44%;height:8%}
-.tile-big{--sq-r:34px;position:absolute;left:22%;top:6%;width:56%;height:74%;transition:background .5s var(--ease)}
-.hero-card{--sq-r:18px;position:absolute;left:6%;right:2%;top:27%;background:#fff;padding:18px 18px 16px;box-shadow:0 30px 60px -28px rgba(20,40,80,.45),0 2px 6px rgba(20,40,80,.06);transition:opacity .35s var(--ease),transform .5s var(--ease)}
+.stage{position:relative;--c:#1F6FEB}
+.panel{--sq-r:30px;position:relative;overflow:hidden;padding:clamp(28px,3.6vw,52px) clamp(22px,3vw,44px);background:var(--c);transition:background .5s var(--ease)}
+.panel .stripes{--stripe:rgba(255,255,255,.26)}
+.panel .pa{right:0;top:0;width:52%;height:62%;-webkit-mask-image:linear-gradient(200deg,#000,transparent 70%);mask-image:linear-gradient(200deg,#000,transparent 70%)}
+.panel .pb{left:0;bottom:0;width:46%;height:42%;-webkit-mask-image:linear-gradient(20deg,#000,transparent 70%);mask-image:linear-gradient(20deg,#000,transparent 70%)}
+.chip{--sq-r:12px;position:absolute;z-index:2;display:flex;align-items:center;gap:10px;background:#fff;padding:10px 14px 10px 10px;font-size:13px;line-height:1.3;color:var(--ink);box-shadow:0 18px 36px -20px rgba(20,40,80,.5)}
+.chip .ci{--sq-r:8px;width:30px;height:30px;display:grid;place-items:center;background:var(--soft);color:var(--c)}
+.chip .ci .ico{width:16px;height:16px}
+.chip b{display:block;font:700 15px/1.1 var(--display);color:var(--char)}
+.chip small{color:var(--ink-3);font-size:12px}
+.chip.c1{top:-18px;left:-22px}.chip.c2{bottom:68px;right:-22px}
+.hero-card{--sq-r:18px;position:relative;min-height:var(--hc-h,0px);background:#fff;padding:18px 18px 16px;box-shadow:0 30px 60px -28px rgba(20,40,80,.45),0 2px 6px rgba(20,40,80,.06);transition:opacity .35s var(--ease),transform .5s var(--ease)}
 .hero-card.out{opacity:0;transform:translateY(10px)}
 .hc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .hc-head b{font:700 16px/1.2 var(--display);color:var(--char)}
@@ -103,10 +109,16 @@ p{text-wrap:pretty}
 .bars{display:flex;align-items:flex-end;gap:6px;height:76px;margin-top:12px}
 .bars i{flex:1;background:#DCE6F8;border-radius:4px 4px 0 0}
 .bars i.on{background:var(--blue)}
-.caption{position:absolute;left:24%;right:0;bottom:0;display:flex;gap:22px;align-items:baseline}
-.caption button{border:0;background:none;padding:0;font:700 clamp(22px,2.2vw,30px)/1 var(--display);color:#C8CCD3;cursor:pointer;transition:color .3s var(--ease)}
-.caption button[aria-selected="true"]{color:var(--blue)}
-.caption button:hover{color:var(--blue-deep)}
+.caption{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.caption button{border:0;background:none;padding:0;text-align:left;cursor:pointer;font:700 17px/1.2 var(--display);color:var(--ink-3);transition:color .3s var(--ease)}
+.caption button small{display:block;font:400 13px/1.4 var(--ui);color:var(--ink-3);margin-top:3px}
+.caption button[aria-selected="true"]{color:var(--char)}
+.caption button:hover{color:var(--char)}
+.cap-bar{display:block;height:3px;border-radius:2px;background:var(--line);margin-bottom:12px;overflow:hidden}
+.cap-bar i{display:block;height:100%;width:0;background:var(--c)}
+.caption button[aria-selected="true"] .cap-bar i{width:100%}
+.caption.run button[aria-selected="true"] .cap-bar i{animation:fill 5.2s linear}
+@keyframes fill{from{width:0}to{width:100%}}
 
 /* tools band */
 .band{position:relative;padding:64px 0;overflow:hidden}
@@ -292,10 +304,9 @@ footer{border-top:1px solid var(--line);padding:52px 0 0;background:#fff}
   .fgrid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
-  .stage{height:440px}
-  .tile-big{left:14%;width:72%}
-  .hero-card{left:0;right:0}
-  .caption{left:0;gap:16px}
+  .panel{padding:16px}
+  .chip{display:none}
+  .caption{gap:12px}.caption button{font-size:15px}.caption button small{display:none}
   .glass{padding:28px 22px}.tools{justify-content:center}
   .seg{display:flex;flex-direction:column;width:100%}.seg button{width:100%}
   .m-split{grid-template-columns:1fr}.m-list{border-right:0}.m-list .m-item:nth-child(n+3){display:none}
@@ -311,11 +322,6 @@ footer{border-top:1px solid var(--line);padding:52px 0 0;background:#fff}
 }
 @media (max-width:640px){
   /* hero: plain stacked layout, no floating tile, tabs above the card, fixed height so rotation never jumps */
-  .stage{height:auto;display:flex;flex-direction:column;gap:14px}
-  .stage .stripes,.tile-big{display:none}
-  .caption{position:static;order:-1;gap:18px}
-  .caption button{font-size:22px}
-  .hero-card{position:relative;left:auto;right:auto;top:auto;min-height:var(--hc-h,330px);box-shadow:0 20px 40px -26px rgba(20,40,80,.45),0 0 0 1px var(--line)}
   /* decorative stripe fields look broken at this width */
   .band .stripes,.story > .stripes,.show-vis .stripes,.final .stripes{display:none}
   .band{padding:40px 0}
@@ -366,11 +372,13 @@ footer{border-top:1px solid var(--line);padding:52px 0 0;background:#fff}
     <a class="btn sq rise d3" href="#talk">Get in touch<span class="tile sq"><i data-i="arrow-up-right"></i></span></a>
   </div>
   <div class="stage rise d2" aria-label="Examples of what Brain Works builds">
-    <span class="stripes s1 fade-b"></span><span class="stripes s2 fade-b"></span><span class="stripes h s3 fade-x"></span>
-    <div class="tile-big sq" id="tile" style="background:#1F6FEB"></div>
-    <div class="hero-card sq" id="hcard" aria-live="polite"></div>
+    <div class="chip c1 sq" aria-hidden="true"><span class="ci sq"><i data-i="clock"></i></span><div><b>6.2 hours</b><small>saved this week</small></div></div>
+    <div class="chip c2 sq" aria-hidden="true"><span class="ci sq"><i data-i="check"></i></span><div><b>1,284 runs</b><small>this month, 0 failed</small></div></div>
+    <div class="panel sq" id="tile"><span class="stripes pa"></span><span class="stripes pb"></span>
+      <div class="hero-card sq" id="hcard" aria-live="polite"></div>
+    </div>
     <div class="caption" role="tablist" aria-label="Show an example">
-      <button role="tab" aria-selected="true" data-k="0">Agents</button><button role="tab" aria-selected="false" data-k="1">Automations</button><button role="tab" aria-selected="false" data-k="2">SaaS</button>
+      <button role="tab" aria-selected="true" data-k="0"><span class="cap-bar"><i></i></span>Agents<small>Answer and act for you</small></button><button role="tab" aria-selected="false" data-k="1"><span class="cap-bar"><i></i></span>Automations<small>Work between your apps</small></button><button role="tab" aria-selected="false" data-k="2"><span class="cap-bar"><i></i></span>SaaS<small>Products you can sell</small></button>
     </div>
   </div>
 </section>
@@ -524,6 +532,7 @@ const I={
  file:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>',
  book:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
  user:'<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
  split:'<path d="M16 3h5v5M8 3H3v5M12 22v-8.3a4 4 0 0 0-1.17-2.83L3 3M15 9l6-6"/>'
 };
 const svg=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I[n]||''}</svg>`;
@@ -544,6 +553,7 @@ const HERO=[
  {c:'#1F6FEB',h:`<div class="hc-head"><div><b>Support agent</b><small>WhatsApp · Shopify · help centre</small></div><span class="pill b">On duty</span></div>
    <div class="msg in sq">Hi, where's my order #48213? It said Tuesday.</div>
    <div class="msg out sq">It left the warehouse at 14:20 today and arrives Thursday before noon. Want the tracking link here?</div>
+   <div class="msg in sq">Yes please, and can I change the address?</div>
    <div class="hc-foot"><span>38 of 41 chats resolved today</span><span>3 handed to Sana</span></div>`},
  {c:'#22B573',h:`<div class="hc-head"><div><b>Invoice to accounts</b><small>Runs on every new invoice email</small></div><span class="pill g">${svg('check')}Done in 6s</span></div>
    ${FLOW}`},
@@ -551,16 +561,16 @@ const HERO=[
    <div class="kpi"><div class="sq"><span>Monthly revenue</span><strong>$48,210</strong><em>+12.4% on November</em></div><div class="sq"><span>Active accounts</span><strong>1,284</strong><em>+96 this month</em></div></div>
    <div class="bars" aria-hidden="true"><i style="height:34%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:55%"></i><i style="height:61%"></i><i style="height:58%"></i><i style="height:72%"></i><i class="on" style="height:88%"></i></div>`}
 ];
-const tile=document.getElementById('tile'),hcard=document.getElementById('hcard'),capt=[...document.querySelectorAll('.caption button')];
+const stage=document.querySelector('.stage'),capWrap=document.querySelector('.caption'),tile=document.getElementById('tile'),hcard=document.getElementById('hcard'),capt=[...document.querySelectorAll('.caption button')];
 let hk=0,timer;
-function showHero(k,anim=true){hk=k;capt.forEach((b,i)=>b.setAttribute('aria-selected',i===k));tile.style.background=HERO[k].c;
+function showHero(k,anim=true){hk=k;capt.forEach((b,i)=>b.setAttribute('aria-selected',i===k));stage.style.setProperty('--c',HERO[k].c);if(capWrap.classList.contains('run')){capWrap.classList.remove('run');void capWrap.offsetWidth;capWrap.classList.add('run')}
  if(!anim||reduce){hcard.innerHTML=HERO[k].h;return}
  hcard.classList.add('out');setTimeout(()=>{hcard.innerHTML=HERO[k].h;hcard.classList.remove('out')},260)}
-capt.forEach((b,i)=>b.addEventListener('click',()=>{clearInterval(timer);showHero(i)}));
+capt.forEach((b,i)=>b.addEventListener('click',()=>{clearInterval(timer);capWrap.classList.remove('run');showHero(i)}));
 showHero(0,false);
-function lockHero(){if(innerWidth>640){hcard.style.removeProperty('--hc-h');return}hcard.style.minHeight='0';let m=0;HERO.forEach(x=>{hcard.innerHTML=x.h;m=Math.max(m,hcard.offsetHeight)});hcard.innerHTML=HERO[hk].h;hcard.style.minHeight='';hcard.style.setProperty('--hc-h',m+'px')}
+function lockHero(){hcard.style.removeProperty('--hc-h');hcard.style.minHeight='0';let m=0;HERO.forEach(x=>{hcard.innerHTML=x.h;m=Math.max(m,hcard.offsetHeight)});hcard.innerHTML=HERO[hk].h;hcard.style.minHeight='';hcard.style.setProperty('--hc-h',m+'px')}
 lockHero();addEventListener('resize',lockHero);
-if(!reduce){timer=setInterval(()=>showHero((hk+1)%3),5200);document.querySelector('.stage').addEventListener('mouseenter',()=>clearInterval(timer))}
+if(!reduce){capWrap.classList.add('run');timer=setInterval(()=>showHero((hk+1)%3),5200);stage.addEventListener('mouseenter',()=>{clearInterval(timer);capWrap.classList.remove('run')})}
 
 // platform toggle
 const MOCKS=[
