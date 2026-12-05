@@ -368,7 +368,7 @@ footer{border-top:1px solid var(--line);padding:52px 0 0;background:#fff}
     <p class="sub rise d2">We design, build and run AI agents and automations that connect the tools you already use, and the SaaS products you want to sell.</p>
     <a class="btn sq rise d3" href="#talk">Get in touch<span class="tile sq"><i data-i="arrow-up-right"></i></span></a>
   </div>
-  <div class="stage rise d2" role="img" aria-label="Three floating rounded layers in white, light blue and blue, the top one carrying the Brain Works mark">
+  <div class="stage rise d2" role="img" aria-label="A glossy blue 3D brain, slowly turning">
     <canvas id="orb" aria-hidden="true"></canvas>
   </div>
 </section>
@@ -651,40 +651,58 @@ const scene=new THREE.Scene();
 const pmrem=new THREE.PMREMGenerator(renderer);
 scene.environment=pmrem.fromScene(new RoomEnvironment(),0.02).texture;
 const camera=new THREE.PerspectiveCamera(24,1,0.1,100);
-const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(3,9,4);sun.castShadow=true;
+const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(0.4,10,1.2);sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=9;sun.shadow.blurSamples=20;
 Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:20});scene.add(sun);
 scene.add(new THREE.AmbientLight(0xffffff,0.25));
 
-// squircle slab: continuous-corner outline, extruded with a soft bevel
-function squircle(w,r){const h=w/2,e=Math.min(r*1.6,h),c=e*0.15,sh=new THREE.Shape();
- sh.moveTo(-h+e,-h);sh.lineTo(h-e,-h);sh.bezierCurveTo(h-c,-h,h,-h+c,h,-h+e);sh.lineTo(h,h-e);sh.bezierCurveTo(h,h-c,h-c,h,h-e,h);
- sh.lineTo(-h+e,h);sh.bezierCurveTo(-h+c,h,-h,h-c,-h,h-e);sh.lineTo(-h,-h+e);sh.bezierCurveTo(-h,-h+c,-h+c,-h,-h+e,-h);return sh}
-function slab(mat){const g=new THREE.ExtrudeGeometry(squircle(2.6,0.62),{depth:0.16,bevelEnabled:true,bevelThickness:0.06,bevelSize:0.06,bevelSegments:8,curveSegments:48});
- g.rotateX(-Math.PI/2);g.center();const m=new THREE.Mesh(g,mat);m.castShadow=true;m.receiveShadow=true;return m}
-
-const ceramic=new THREE.MeshPhysicalMaterial({color:0xF4F6FA,roughness:0.32,clearcoat:0.6,clearcoatRoughness:0.25});
-const glass=new THREE.MeshPhysicalMaterial({color:0xD6E4FC,roughness:0.28,clearcoat:0.7,clearcoatRoughness:0.2});
-const blue=new THREE.MeshPhysicalMaterial({color:0x1F6FEB,roughness:0.18,metalness:0.0,clearcoat:1,clearcoatRoughness:0.06});
-
-const stack=new THREE.Group();scene.add(stack);
-const L=[slab(ceramic),slab(glass),slab(blue)];
-const baseY=[-0.85,0,0.85];L.forEach((m,i)=>{m.position.y=baseY[i];stack.add(m)});
-
-// brand mark on the top face
-const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
-x.translate(56,56);x.scale(12.5,12.5);x.strokeStyle='#fff';x.lineWidth=2.3;x.lineCap='round';x.lineJoin='round';
-x.stroke(new Path2D('M16 7v18M16 9c-3.4 0-5.6 2.2-5.6 4.8-2 .5-3.4 2.2-3.4 4.3 0 2.6 2.1 4.9 4.9 4.9H16M16 9c3.4 0 5.6 2.2 5.6 4.8 2 .5 3.4 2.2 3.4 4.3 0 2.6-2.1 4.9-4.9 4.9H16'));
-const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
-const mark=new THREE.Mesh(new THREE.PlaneGeometry(1.45,1.45),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,toneMapped:false}));
-mark.rotation.x=-Math.PI/2;mark.rotation.z=0.35;mark.position.y=0.141+0.002;L[2].add(mark);
+// ---- procedural brain ----
+// 3D simplex noise (Gustavson)
+const G3=[[1,1,0],[-1,1,0],[1,-1,0],[-1,-1,0],[1,0,1],[-1,0,1],[1,0,-1],[-1,0,-1],[0,1,1],[0,-1,1],[0,1,-1],[0,-1,-1]];
+const perm=new Uint8Array(512);{const pp=[];for(let i=0;i<256;i++)pp[i]=i;let sd=7;for(let i=255;i>0;i--){sd=(sd*16807)%2147483647;const j=sd%(i+1);[pp[i],pp[j]]=[pp[j],pp[i]]}for(let i=0;i<512;i++)perm[i]=pp[i&255]}
+function noise(x,y,z){const F3=1/3,G=1/6;const s=(x+y+z)*F3;const i=Math.floor(x+s),j=Math.floor(y+s),k=Math.floor(z+s);const t=(i+j+k)*G;
+ const x0=x-i+t,y0=y-j+t,z0=z-k+t;let i1,j1,k1,i2,j2,k2;
+ if(x0>=y0){if(y0>=z0){i1=1;j1=0;k1=0;i2=1;j2=1;k2=0}else if(x0>=z0){i1=1;j1=0;k1=0;i2=1;j2=0;k2=1}else{i1=0;j1=0;k1=1;i2=1;j2=0;k2=1}}
+ else{if(y0<z0){i1=0;j1=0;k1=1;i2=0;j2=1;k2=1}else if(x0<z0){i1=0;j1=1;k1=0;i2=0;j2=1;k2=1}else{i1=0;j1=1;k1=0;i2=1;j2=1;k2=0}}
+ const x1=x0-i1+G,y1=y0-j1+G,z1=z0-k1+G,x2=x0-i2+2*G,y2=y0-j2+2*G,z2=z0-k2+2*G,x3=x0-1+3*G,y3=y0-1+3*G,z3=z0-1+3*G;
+ const ii=i&255,jj=j&255,kk=k&255;let n=0;
+ const c=(tx,ty,tz,g)=>{let tt=0.6-tx*tx-ty*ty-tz*tz;if(tt<0)return 0;tt*=tt;const gr=G3[g%12];return tt*tt*(gr[0]*tx+gr[1]*ty+gr[2]*tz)};
+ n+=c(x0,y0,z0,perm[ii+perm[jj+perm[kk]]]);n+=c(x1,y1,z1,perm[ii+i1+perm[jj+j1+perm[kk+k1]]]);
+ n+=c(x2,y2,z2,perm[ii+i2+perm[jj+j2+perm[kk+k2]]]);n+=c(x3,y3,z3,perm[ii+1+perm[jj+1+perm[kk+1]]]);return 32*n}
+// gyri and sulci: rounded ridges following the contour lines of soft noise
+function gyri(x,y,z){const w=0.32;const wx=x+w*noise(x*0.8+11,y*0.8,z*0.8),wy=y+w*noise(x*0.8,y*0.8+23,z*0.8),wz=z+w*noise(x*0.8,y*0.8,z*0.8+37);
+ const n=noise(wx*1.2,wy*1.2,wz*1.2)+0.3*noise(wx*2.4+4,wy*2.4,wz*2.4);
+ const c=Math.cos(n*Math.PI*2.0);return Math.pow(Math.sqrt(c*c+0.025)/Math.sqrt(1.025),0.7)}
+function hemisphere(side){
+ const g=new THREE.SphereGeometry(1,320,240);const pos=g.attributes.position,v=new THREE.Vector3();
+ for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i);
+  let x=v.x*0.62,y=v.y*0.78,z=v.z*1.12;
+  if(x*side<0)x*=0.32;                       // flat inner face along the midline
+  if(y<-0.28)y=-0.28+(y+0.28)*0.45;          // flatter underside
+  if(z>0.55)y*=1-(z-0.55)*0.35;              // frontal lobe tapers
+  const tl=Math.exp(-Math.pow((z-0.05)/0.45,2))*Math.exp(-Math.pow((y+0.25)/0.25,2));x+=side*tl*0.12;y-=tl*0.1; // temporal bulge
+  const n=new THREE.Vector3(x,y,z).normalize();
+  const d=(gyri(x+side*2.7,y,z)-0.68)*0.08*(x*side<0.02?0.4:1);
+  pos.setXYZ(i,x+n.x*d+side*0.045,y+n.y*d,z+n.z*d)}
+ g.computeVertexNormals();return g}
+function cerebellum(){const g=new THREE.SphereGeometry(1,120,90);const pos=g.attributes.position,v=new THREE.Vector3();
+ for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i);let x=v.x*0.78,y=v.y*0.34,z=v.z*0.42;
+  const r=Math.sin((v.y*1.0+noise(v.x*2,v.y*2,v.z*2)*0.08)*38)*0.012;const n=new THREE.Vector3(x,y,z).normalize();pos.setXYZ(i,x+n.x*r,y+n.y*r,z+n.z*r)}
+ g.computeVertexNormals();return g}
+const brainMat=new THREE.MeshPhysicalMaterial({color:0x2A6FF0,roughness:0.32,metalness:0.0,clearcoat:1,clearcoatRoughness:0.18,sheen:0.6,sheenColor:new THREE.Color(0x9CC2FF),sheenRoughness:0.5});
+const deepMat=new THREE.MeshPhysicalMaterial({color:0x1A4FC4,roughness:0.36,clearcoat:0.9,clearcoatRoughness:0.2});
+const brain=new THREE.Group();scene.add(brain);
+[-1,1].forEach(sd=>{const m=new THREE.Mesh(hemisphere(sd),brainMat);m.castShadow=true;m.receiveShadow=true;brain.add(m)});
+const cb=new THREE.Mesh(cerebellum(),deepMat);cb.scale.set(0.82,0.9,0.85);cb.position.set(0,-0.42,-0.72);cb.rotation.x=0.45;cb.castShadow=true;brain.add(cb);
+const stem=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.09,0.4,32),deepMat);stem.position.set(0,-0.55,-0.36);stem.rotation.x=0.35;stem.castShadow=true;brain.add(stem);
+brain.scale.setScalar(1.6);brain.position.y=0.15;
 
 // soft contact shadow
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(14,14),new THREE.ShadowMaterial({opacity:0.10}));
-floor.rotation.x=-Math.PI/2;floor.position.y=-2.05;floor.receiveShadow=true;scene.add(floor);
+floor.rotation.x=-Math.PI/2;floor.position.y=-1.25;floor.receiveShadow=true;scene.add(floor);
 
 function size(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;
- const d=w/h<1.05?14.6:13;camera.position.set(d*0.6,d*0.62,d*0.6);camera.lookAt(0,-0.2,0);camera.updateProjectionMatrix()}
+ const d=11.5;camera.position.set(0,d*0.28,d);camera.lookAt(0,-0.05,0);camera.updateProjectionMatrix()}
 new ResizeObserver(size).observe(stage);size();
 
 const ptr={x:0,y:0},cur={x:0,y:0};
@@ -694,9 +712,9 @@ stage.addEventListener('pointerleave',()=>{ptr.x=0;ptr.y=0});
 let visible=true,running=false;const clock=new THREE.Clock();
 function frame(t){
  cur.x+=(ptr.x-cur.x)*0.05;cur.y+=(ptr.y-cur.y)*0.05;
- stack.rotation.y=Math.sin(t*0.22)*0.22+cur.x*0.45;
- stack.rotation.x=cur.y*0.12;
- L.forEach((m,i)=>{const open=0.06+Math.sin(t*0.9)*0.06;m.position.y=baseY[i]*(1+open)+Math.sin(t*0.9+i*0.6)*0.035});
+ brain.rotation.y=-1.25+Math.sin(t*0.3)*0.3+cur.x*0.6;
+ brain.rotation.x=0.05+cur.y*0.18;
+ brain.position.y=0.15+Math.sin(t*0.9)*0.05;
  renderer.render(scene,camera)}
 function loop(){if(running)return;running=true;const tick=()=>{if(!visible){running=false;return}frame(clock.getElapsedTime());requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!reduce)loop()}).observe(stage);
