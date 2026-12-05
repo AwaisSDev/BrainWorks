@@ -73,7 +73,7 @@ p{text-wrap:pretty}
 .hero p.sub{margin-top:20px;max-width:470px;font-size:17px}
 .hero .btn{margin-top:30px}
 .stage{position:relative;--c:#1F6FEB}
-.panel{--sq-r:22px;position:relative;overflow:hidden;padding:4px;background:#111316}
+.panel{position:relative}
 .hero-card{--sq-r:18px;position:relative;font-size:15px;padding:24px 24px 20px !important;min-height:var(--hc-h,0px);background:#fff;padding:18px 18px 16px;box-shadow:0 30px 60px -28px rgba(20,40,80,.45),0 2px 6px rgba(20,40,80,.06);transition:opacity .35s var(--ease),transform .5s var(--ease)}
 .hero-card .hc-head b{font-size:18px}.hero-card .hc-head small{font-size:13px}.hero-card .msg{font-size:14.5px;padding:12px 15px;margin-top:10px}.hero-card .node{font-size:14px;padding:12px 14px}.hero-card .hc-foot{font-size:13px}.hero-card .kpi strong{font-size:28px}.hero-card .bars{height:104px}
 .stage{--t:#FFF2CC}
@@ -308,7 +308,6 @@ footer{border-top:1px solid var(--line);padding:52px 0 0;background:#fff}
   .fgrid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
-  .panel{--sq-r:21px;padding:3px}
   .hero-card{padding:18px 16px 16px !important}
     .caption{gap:18px}.caption button{font-size:22px}
   .glass{padding:28px 22px}.tools{justify-content:center}
@@ -376,7 +375,7 @@ footer{border-top:1px solid var(--line);padding:52px 0 0;background:#fff}
     <a class="btn sq rise d3" href="#talk">Get in touch<span class="tile sq"><i data-i="arrow-up-right"></i></span></a>
   </div>
   <div class="stage rise d2" aria-label="Examples of what Brain Works builds">
-    <div class="panel sq" id="tile">
+    <div class="panel" id="tile">
       <div class="hero-card sq" id="hcard" aria-live="polite"></div>
     </div>
     <div class="caption" role="tablist" aria-label="Show an example">
