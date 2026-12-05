@@ -73,9 +73,11 @@ p{text-wrap:pretty}
 .hero p.sub{margin-top:20px;max-width:470px;font-size:17px}
 .hero .btn{margin-top:30px}
 .stage{position:relative;height:clamp(440px,42vw,560px)}
-.stage{display:grid;place-items:center}
-.brain{display:block;width:min(100%,540px);height:auto;filter:drop-shadow(0 34px 38px rgba(30,32,36,.14));animation:float 6s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.stage{display:grid;place-items:center;perspective:1100px}
+.tilt{--rx:0deg;--ry:0deg;--sx:0px;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s cubic-bezier(0.22,1,0.36,1)}
+.tilt.live{transition:transform .12s linear}
+.brain{display:block;width:min(78%,420px);margin:0 auto;height:auto;transform:translateZ(40px);filter:drop-shadow(calc(var(--sx) * -1) 30px 30px rgba(30,32,36,.16));animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateZ(40px) translateY(0)}50%{transform:translateZ(40px) translateY(-12px)}}
 .hero-card{--sq-r:18px;position:relative;font-size:15px;padding:24px 24px 20px !important;min-height:var(--hc-h,0px);background:#fff;padding:18px 18px 16px;box-shadow:0 30px 60px -28px rgba(20,40,80,.45),0 2px 6px rgba(20,40,80,.06);transition:opacity .35s var(--ease),transform .5s var(--ease)}
 .hero-card .hc-head b{font-size:18px}.hero-card .hc-head small{font-size:13px}.hero-card .msg{font-size:14.5px;padding:12px 15px;margin-top:10px}.hero-card .node{font-size:14px;padding:12px 14px}.hero-card .hc-foot{font-size:13px}.hero-card .kpi strong{font-size:28px}.hero-card .bars{height:104px}
 .hero-card{background:#fff;border:2px solid #16181C;transition:background .45s var(--ease),opacity .35s var(--ease),transform .5s var(--ease)}
@@ -371,7 +373,7 @@ footer{border-top:1px solid var(--line);padding:52px 0 0;background:#fff}
     <a class="btn sq rise d3" href="#talk">Get in touch<span class="tile sq"><i data-i="arrow-up-right"></i></span></a>
   </div>
   <div class="stage rise d2">
-    <picture><source srcset="img/brain.webp" type="image/webp"><img class="brain" src="img/brain.png" width="756" height="688" alt="A soft 3D brain" fetchpriority="high"></picture>
+    <div class="tilt" id="tilt"><picture><source srcset="img/brain.webp" type="image/webp"><img class="brain" src="img/brain.png" width="756" height="688" alt="A soft 3D brain" fetchpriority="high"></picture></div>
   </div>
 </section>
 
@@ -630,6 +632,12 @@ if(st==='sent'||st==='signature'){card.classList.add('done')}
 if(st)document.getElementById('talk').setAttribute('data-state-anchor','');
 
 paint(document);
+// hero brain: 3D tilt toward the pointer
+{const st=document.querySelector('.stage'),tl=document.getElementById('tilt');
+ if(st&&tl&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-0.5,y=(e.clientY-r.top)/r.height-0.5;
+   tl.classList.add('live');tl.style.setProperty('--ry',(x*26).toFixed(2)+'deg');tl.style.setProperty('--rx',(-y*20).toFixed(2)+'deg');tl.style.setProperty('--sx',(x*24).toFixed(1)+'px')});
+  st.addEventListener('pointerleave',()=>{tl.classList.remove('live');['--rx','--ry'].forEach(k=>tl.style.setProperty(k,'0deg'));tl.style.setProperty('--sx','0px')})}}
 }
 </script>
 </body>
