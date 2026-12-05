@@ -3,508 +3,552 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brain Works: a twelve-person studio that builds your app with you</title>
-<meta name="description" content="Brain Works is a team of twelve designers and engineers. Tell us what you need built; you get named people, a weekly demo, and the app in the store.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E1116'/%3E%3Cpath d='M16 7v18M16 9c-3.4 0-5.6 2.2-5.6 4.8-2 .5-3.4 2.2-3.4 4.3 0 2.6 2.1 4.9 4.9 4.9H16M16 9c3.4 0 5.6 2.2 5.6 4.8 2 .5 3.4 2.2 3.4 4.3 0 2.6-2.1 4.9-4.9 4.9H16' fill='none' stroke='%23FF5A1F' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Brain Works: dedicated engineering teams from Lahore</title>
+<meta name="description" content="Brain Works builds dedicated product teams in Lahore for companies in the US and UK: designers, engineers and QA who work only on your product, in your hours.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232457E6'/%3E%3Cpath d='M16 7v18M16 9c-3.4 0-5.6 2.2-5.6 4.8-2 .5-3.4 2.2-3.4 4.3 0 2.6 2.1 4.9 4.9 4.9H16M16 9c3.4 0 5.6 2.2 5.6 4.8 2 .5 3.4 2.2 3.4 4.3 0 2.6-2.1 4.9-4.9 4.9H16' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="squircle.css">
 <style>
 :root{
-  --ink:#0E1116; --ink-2:#565F6C; --ink-3:#8A93A0;
-  --paper:#FAFAF8; --paper-2:#F2F2EF; --line:#E5E5E1; --white:#FFFFFF;
-  --accent:#FF5A1F; --accent-deep:#C9400C; --green:#1F8A4C; --green-tint:#E7F5EC;
-  --amber-tint:#FFF1E3; --blue-tint:#EAF1FD; --blue-ink:#2457B8;
-  --serif:"Newsreader", Georgia, serif; --ui:"Albert Sans", system-ui, sans-serif;
-  --ease:cubic-bezier(0.22,1,0.36,1);
-  --gutter:clamp(20px,4vw,56px); --max:1240px;
+  --navy:#0A1A33; --navy-2:#11264A; --navy-line:rgba(255,255,255,.12);
+  --ink:#0E1626; --ink-2:#4F5B6E; --ink-3:#8A94A4;
+  --paper:#F7F8FA; --paper-2:#EEF1F5; --line:#E2E6EC; --white:#fff;
+  --blue:#2457E6; --blue-deep:#1A43B8; --blue-tint:#E8EFFD;
+  --green:#1F8A4C; --green-tint:#E5F5EC; --amber:#B4580B; --amber-tint:#FFF1E3;
+  --display:"Funnel Display", system-ui, sans-serif; --ui:"Onest", system-ui, sans-serif;
+  --ease:cubic-bezier(0.22,1,0.36,1); --gutter:clamp(20px,4vw,56px); --max:1240px;
 }
-*{box-sizing:border-box;margin:0}
-html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth}
-body{font:400 17px/1.55 var(--ui);color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:400 17px/1.55 var(--ui);color:var(--ink);background:var(--paper);overflow-x:clip}
 img,svg{display:block}
 a{color:inherit}
-h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-0.02em;line-height:1.02;text-wrap:balance}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-0.025em;line-height:1.04;text-wrap:balance}
 p{text-wrap:pretty}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
 .ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
-/* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 22px;border:0;border-radius:999px;font:500 15px/1 var(--ui);text-decoration:none;cursor:pointer;transition:background .2s var(--ease),transform .14s var(--ease),color .2s var(--ease)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 22px;border:0;border-radius:999px;font:500 15px/1 var(--ui);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s var(--ease),transform .14s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
 .btn:active{transform:scale(.98)}
-.btn-white{background:#fff;color:var(--ink)}
-.btn-white:hover{background:#F1F1EE}
-.btn-ink{background:var(--ink);color:#fff}
-.btn-ink:hover{background:#2A2F37}
-.btn-accent{background:var(--accent);color:#fff}
-.btn-accent:hover{background:var(--accent-deep)}
-.btn-circle{width:50px;padding:0}
-.link{display:inline-flex;align-items:center;gap:6px;font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue-deep)}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:#26324A}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-line{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn-line:hover{border-color:var(--ink-3)}
+.btn-circle{width:46px;height:46px;padding:0}
 
-/* ---------- nav ---------- */
-.nav{position:absolute;inset:0 0 auto;z-index:20;padding:22px var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:16px;color:#fff}
-.brand{display:flex;align-items:center;gap:10px;font:600 18px/1 var(--ui);letter-spacing:-0.01em;text-decoration:none}
-.brand svg{width:30px;height:30px}
-.navlinks{display:flex;gap:2px;padding:5px;border:1px solid rgba(255,255,255,.38);border-radius:999px;list-style:none;padding-left:5px}
-.navlinks a{display:block;padding:9px 16px;border-radius:999px;font-size:15px;text-decoration:none;color:rgba(255,255,255,.92);transition:background .2s var(--ease)}
-.navlinks a:hover{background:rgba(255,255,255,.14)}
-.nav .btn{height:44px}
-.menu-btn{display:none;background:#fff;color:var(--ink)}
-.sheet{position:fixed;inset:0;z-index:50;background:var(--paper);padding:22px var(--gutter);display:flex;flex-direction:column;transform:translateY(-102%);transition:transform .42s var(--ease);visibility:hidden}
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s var(--ease),box-shadow .3s var(--ease),color .3s var(--ease);color:#fff}
+.top.solid{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.top-in{max-width:1360px;margin:0 auto;padding:16px var(--gutter);display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;font:600 19px/1 var(--display);letter-spacing:-0.01em;text-decoration:none}
+.brand svg{width:32px;height:32px}
+.links{display:flex;gap:4px;list-style:none;padding:0;margin-left:12px}
+.links a{display:block;padding:10px 14px;border-radius:999px;font-size:15px;text-decoration:none;opacity:.88;transition:background .2s var(--ease),opacity .2s}
+.links a:hover{opacity:1;background:rgba(127,140,160,.16)}
+.top .btn{margin-left:auto;height:44px}
+.menu-btn{display:none;margin-left:auto;background:rgba(255,255,255,.16);color:inherit}
+.top.solid .menu-btn{background:var(--paper-2)}
+.sheet{position:fixed;inset:0;z-index:60;background:#fff;padding:18px var(--gutter) 28px;display:flex;flex-direction:column;transform:translateY(-102%);visibility:hidden;transition:transform .42s var(--ease)}
 .sheet.open{transform:none;visibility:visible}
 .sheet-top{display:flex;justify-content:space-between;align-items:center}
-.sheet nav{margin-top:56px;display:flex;flex-direction:column;gap:6px}
-.sheet nav a{font:300 40px/1.15 var(--serif);text-decoration:none;letter-spacing:-0.02em}
+.sheet nav{margin-top:48px;display:grid;gap:4px}
+.sheet nav a{font:500 36px/1.2 var(--display);letter-spacing:-0.02em;text-decoration:none}
 .sheet .btn{margin-top:auto}
 
-/* ---------- hero ---------- */
-.hero{position:relative;height:max(820px,100svh);overflow:hidden;color:#fff;isolation:isolate}
-.hero-bg{position:absolute;inset:0;background:url(img/hero.jpg) center 30%/cover no-repeat}
-.hero-bg{z-index:-2}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(4,14,32,.58),rgba(4,14,32,.48) 50%,rgba(4,14,32,.34))}
-.hero-copy{position:relative;z-index:5;text-align:center;padding:128px var(--gutter) 0;max-width:1180px;margin:0 auto}
-.hero h1{font-size:clamp(44px,5.7vw,86px);font-weight:400}
-.hero h1 em{font-style:italic}
-.hero-sub{max-width:560px;margin:20px auto 0;font-size:clamp(17px,1.4vw,19px);font-weight:500;color:#fff}
-.hero-cta{margin-top:30px;display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap}
-.hero-cta .link{color:#fff}
+/* hero */
+.hero{position:relative;min-height:max(760px,100svh);color:#fff;display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-1;background:url(img/lahore.jpg) 50% 62%/cover no-repeat}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,16,36,.82) 0%,rgba(6,16,36,.55) 45%,rgba(6,16,36,.18) 75%),linear-gradient(to top,rgba(6,16,36,.85),rgba(6,16,36,0) 42%)}
+.hero-copy{margin-top:auto;padding:160px var(--gutter) 56px;max-width:1360px;width:100%;margin-left:auto;margin-right:auto}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:rgba(255,255,255,.86);margin-bottom:22px}
+.hero-tag .ico{width:16px;height:16px}
+.hero h1{font-size:clamp(46px,6.4vw,96px);max-width:12.5em;font-weight:500}
+.hero p.lead{max-width:600px;margin-top:22px;font-size:clamp(17px,1.4vw,20px);color:rgba(255,255,255,.86)}
+.hero-cta{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+.cells{border-top:1px solid var(--navy-line);background:rgba(6,16,36,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cells-in{max-width:1360px;margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:repeat(4,1fr)}
+.cell{padding:22px 24px 24px;border-left:1px solid var(--navy-line)}
+.cell:first-child{border-left:0;padding-left:0}
+.cell strong{display:block;font:500 clamp(26px,2.4vw,36px)/1 var(--display);letter-spacing:-0.02em}
+.cell span{display:block;margin-top:8px;font-size:14px;color:rgba(255,255,255,.72)}
 
-/* studio board (the people at work) */
-.board-wrap{position:relative;z-index:2;max-width:1060px;margin:56px auto -400px;padding:0 var(--gutter)}
-.board{--sq-r:22px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);color:var(--ink);padding:10px;box-shadow:0 -1px 0 rgba(255,255,255,.7) inset,0 30px 60px -30px rgba(8,30,70,.55)}
-.board-in{--sq-r:12px;background:var(--paper-2);padding:18px 18px 22px}
-.board-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 16px}
-.board-head h2{font:600 16px/1.2 var(--ui);letter-spacing:-0.01em}
-.board-head p{font-size:13px;color:var(--ink-2)}
-.week{display:flex;gap:4px}
-.week span{font-size:12px;color:var(--ink-3);padding:6px 10px;border-radius:999px}
-.week span.on{background:var(--ink);color:#fff}
-.lanes{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:12px}
-.lane{--sq-r:12px;background:#fff;padding:14px}
-.lane h3{font:500 13px/1 var(--ui);color:var(--ink-2);letter-spacing:0;display:flex;justify-content:space-between;margin-bottom:12px}
-.task{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}
-.task:first-of-type{border-top:0;padding-top:0}
-.av{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font:600 11px/1 var(--ui)}
-.av.a{background:#FFE9DA;color:#A2501C}.av.b{background:#E3F2EA;color:#23804A}.av.c{background:#E6EEFC;color:#2B5BB8}.av.d{background:#FFF3CC;color:#8A6A00}.av.e{background:#E5F4F4;color:#1F7A7A}
-.task b{font-weight:600}
-.task small{display:block;color:var(--ink-3);font-size:12px;margin-top:3px}
-.pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;font:500 12px/1 var(--ui);white-space:nowrap}
-.pill .ico{width:12px;height:12px}
-.pill.g{background:var(--green-tint);color:var(--green)}
-.pill.o{background:var(--amber-tint);color:var(--accent-deep)}
-.pill.b{background:var(--blue-tint);color:var(--blue-ink)}
-.ship{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ticks{display:flex;gap:3px;margin:12px 0 6px}
-.ticks i{width:3px;height:16px;border-radius:2px;background:var(--line)}
-.ticks i.on{background:var(--accent)}
-.meta-row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3)}
+/* clients */
+.clients{border-bottom:1px solid var(--line);background:#fff}
+.clients .wrap{display:flex;align-items:center;gap:40px;padding-top:26px;padding-bottom:26px;overflow-x:auto;scrollbar-width:none}
+.clients p{font-size:14px;color:var(--ink-3);flex:none;max-width:150px;line-height:1.35}
+.wm{flex:none;font-size:22px;color:#5F6B7E;letter-spacing:-0.02em;white-space:nowrap}
+.wm.a{font:600 22px var(--display)}.wm.b{font:500 italic 23px Georgia,serif}.wm.c{font:600 20px var(--ui);letter-spacing:.06em;text-transform:uppercase}.wm.d{font:400 24px var(--display);letter-spacing:-0.04em}.wm.e{font:600 21px var(--ui)}
 
-/* ---------- sections ---------- */
-section{position:relative}
-.sec{padding:clamp(80px,10vw,140px) 0}
-.sec-head{display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:end;margin-bottom:56px}
-.sec-head h2{font-size:clamp(38px,4.6vw,64px)}
-.sec-head h2 span{color:var(--ink-3)}
-.sec-head p{color:var(--ink-2);max-width:440px;justify-self:end}
+/* sections */
+.sec{padding:clamp(80px,10vw,136px) 0}
+.head{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end;margin-bottom:52px}
+.head h2{font-size:clamp(36px,4.4vw,60px)}
+.head p{color:var(--ink-2);max-width:430px;justify-self:end}
 
-/* people */
-.people{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.person{--sq-r:20px;background:#fff;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:14px;min-height:250px}
-.person.big{grid-column:span 2;grid-row:span 2;background:var(--ink);color:#fff;border-color:var(--ink);padding:28px;justify-content:space-between}
-.person .av{width:48px;height:48px;font-size:15px}
-.person h3{font:500 18px/1.2 var(--ui);letter-spacing:-0.01em}
-.person .role{font-size:14px;color:var(--ink-2)}
-.person.big .role{color:rgba(255,255,255,.7)}
-.person p.now{font-size:14px;color:var(--ink-2);margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
-.person.big blockquote{font:300 clamp(26px,2.6vw,36px)/1.2 var(--serif);letter-spacing:-0.01em}
-.person.big .who{display:flex;align-items:center;gap:12px}
-.more-people{grid-column:1 / -1;--sq-r:20px;background:var(--paper-2);padding:18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.stack{display:flex}
-.stack .av{width:38px;height:38px;border:2px solid var(--paper-2);margin-left:-8px}
-.stack .av:first-child{margin-left:0}
+/* services */
+.svc{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:start}
+.svc-intro{position:sticky;top:112px}
+.svc-intro h2{font-size:clamp(36px,4.4vw,60px)}
+.svc-intro p{color:var(--ink-2);margin-top:18px;max-width:400px}
+.svc-intro .btn{margin-top:28px}
+.acc{border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:16px;padding:22px 0;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc .n{font-size:14px;color:var(--ink-3)}
+.acc h3{font:500 clamp(22px,2vw,27px)/1.2 var(--display);letter-spacing:-0.015em}
+.acc .pm{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--paper-2);transition:transform .3s var(--ease),background .2s}
+.acc details[open] .pm{transform:rotate(45deg);background:var(--ink);color:#fff}
+.acc .body{padding:0 0 26px 60px;display:grid;gap:16px}
+.acc .body p{color:var(--ink-2);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.recent{font-size:14px;color:var(--ink-3)}.recent b{color:var(--ink);font-weight:500}
+
+/* team builder */
+.team{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tb-photo{--sq-r:28px;position:relative;min-height:600px;background:url(img/team.jpg) 50% 50%/cover;overflow:hidden}
+.tb-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,16,36,.62),rgba(6,16,36,0) 50%)}
+.tb-photo ul{position:absolute;left:28px;right:28px;bottom:26px;z-index:1;list-style:none;padding:0;display:grid;gap:12px;color:#fff}
+.tb-photo li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.4}
+.tb-photo li .ico{margin-top:2px;width:20px;height:20px}
+.tb-photo li b{font-weight:600}
+.builder{--sq-r:28px;background:var(--paper);border:1px solid var(--line);padding:clamp(22px,2.6vw,36px);display:flex;flex-direction:column}
+.builder h3{font-size:clamp(26px,2.4vw,32px)}
+.builder > p{color:var(--ink-2);margin-top:8px;font-size:15px}
+.roles{margin-top:22px;border-top:1px solid var(--line)}
+.role{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.role b{font-weight:500;font-size:16px}
+.role small{display:block;color:var(--ink-3);font-size:13px;margin-top:2px}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:border-color .2s,background .2s}
+.step button:hover{border-color:var(--ink-3)}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step output{width:28px;text-align:center;font:500 17px var(--ui)}
+.sum{margin-top:22px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.sum div{--sq-r:16px;background:#fff;border:1px solid var(--line);padding:14px 16px}
+.sum span{display:block;font-size:13px;color:var(--ink-3)}
+.sum strong{display:block;margin-top:6px;font:500 24px/1.1 var(--display);letter-spacing:-0.02em;white-space:nowrap}
+.sum small{display:block;font-size:12px;color:var(--ink-3);margin-top:4px}
+.builder .btn{margin-top:20px;align-self:flex-start}
+.note{font-size:13px;color:var(--ink-3);margin-top:12px}
 
 /* work */
-.work{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.feature{grid-column:1 / -1;--sq-r:28px;background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:5fr 7fr;overflow:hidden;min-height:540px}
-.f-text{padding:clamp(28px,3.4vw,48px);display:flex;flex-direction:column}
-.f-text h3{font-size:clamp(32px,3.2vw,46px);margin-top:18px}
-.f-text p{color:var(--ink-2);margin-top:16px;max-width:440px}
-.f-photo{position:relative;background:url(img/case.jpg) 55% 40%/cover;margin:10px;--sq-r:20px;overflow:hidden}
-.f-photo .inset{position:absolute;left:24px;right:auto;bottom:24px;width:min(380px,calc(100% - 48px));--sq-r:16px;background:#fff;color:var(--ink);padding:16px;box-shadow:0 24px 48px -24px rgba(10,30,60,.45)}
-.inset h4{font:600 14px/1.2 var(--ui);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.case{--sq-r:26px;background:#fff;border:1px solid var(--line);padding:10px 10px 26px;display:flex;flex-direction:column}
+.stage{--sq-r:18px;background:var(--paper-2);min-height:230px;display:grid;place-items:center;padding:24px}
+.ui{--sq-r:14px;background:#fff;padding:14px;width:100%;max-width:320px;box-shadow:0 16px 32px -22px rgba(10,30,60,.4);font-size:13px}
+.ui h4{font:600 14px/1.2 var(--ui);display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .row span:first-child{color:var(--ink-2)}
+.pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;font:500 12px/1 var(--ui);white-space:nowrap}
+.pill .ico{width:12px;height:12px}
+.pill.g{background:var(--green-tint);color:var(--green)}.pill.o{background:var(--amber-tint);color:var(--amber)}.pill.b{background:var(--blue-tint);color:var(--blue-deep)}
+.av{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font:600 10px/1 var(--ui)}
+.av.a{background:#FFE9DA;color:#A2501C}.av.b{background:#E3F2EA;color:#23804A}.av.c{background:#E6EEFC;color:#2B5BB8}.av.d{background:#FFF3CC;color:#8A6A00}.av.e{background:#E5F4F4;color:#1F7A7A}
+.stack{display:flex}.stack .av{border:2px solid #fff;margin-left:-7px}.stack .av:first-child{margin-left:0}
+.bar{height:6px;border-radius:999px;background:var(--paper-2);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--blue);border-radius:999px}
+.btn2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.btn2 span{height:32px;border-radius:999px;display:grid;place-items:center;font-weight:500}
+.btn2 .k{background:var(--ink);color:#fff}.btn2 .l{background:var(--paper-2)}
+.case .meta{padding:20px 16px 0;display:flex;flex-direction:column;flex:1}
 .client{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-2)}
 .app{--sq-r:8px;width:28px;height:28px;display:grid;place-items:center;color:#fff;flex:none}
 .app .ico{width:15px;height:15px;stroke-width:1.75}
-.stats{display:grid;grid-template-columns:1fr 1fr;margin-top:auto;padding-top:28px}
-.stats.one{grid-template-columns:1fr}
-.stats > div{padding-top:16px;border-top:1px solid var(--line)}
-.stats > div + div{padding-left:20px;border-left:1px solid var(--line)}
-.stats strong{display:block;font:300 clamp(34px,3vw,44px)/1 var(--serif);letter-spacing:-0.02em;margin-bottom:6px;white-space:nowrap}
-.stats span{display:block;font-size:14px;line-height:1.4;color:var(--ink-2)}
-.mini{--sq-r:28px;background:#fff;border:1px solid var(--line);padding:10px 10px 28px;display:flex;flex-direction:column}
-.mini > .client,.mini > h3,.mini > .stats{margin-left:18px;margin-right:18px}
-.mini > .client{margin-top:22px}
-.mini h3{font-size:clamp(28px,2.4vw,34px);margin-top:12px}
-.stage{--sq-r:20px;background:var(--paper-2);min-height:236px;display:grid;place-items:center;padding:28px}
-.squad,.appt{--sq-r:16px;background:#fff;padding:16px;width:min(100%,380px);box-shadow:0 18px 36px -24px rgba(10,30,60,.35)}
-.squad-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:14px}
-.squad-top small,.appt-top small{display:block;color:var(--ink-3);font-size:12px;margin-top:2px}
-.squad-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
-.squad .stack .av{width:30px;height:30px;font-size:10px;border-color:#fff}
-.squad-n{font-size:13px;color:var(--ink-2);white-space:nowrap}.squad-n b{color:var(--ink)}
-.squad-bar{height:6px;border-radius:999px;background:var(--paper-2);margin-top:12px;overflow:hidden}
-.squad-bar i{display:block;height:100%;border-radius:999px;background:var(--accent)}
-.appt-top{display:flex;gap:12px;align-items:center;font-size:14px}
-.appt-top .av{width:38px;height:38px}
-.appt p{font-size:13px;color:var(--ink-2);margin:12px 0 14px;padding:10px 12px;background:var(--paper-2);--sq-r:10px}
-.appt-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.appt-btns span{height:36px;border-radius:999px;display:grid;place-items:center;font:500 13px/1 var(--ui)}
-.appt-btns .b1{background:var(--ink);color:#fff}.appt-btns .b2{background:var(--paper-2)}
+.case h3{font-size:clamp(24px,2vw,28px);margin-top:12px}
+.case .out{margin-top:auto;padding-top:22px}
+.case .out div{padding-top:14px;border-top:1px solid var(--line)}
+.case .out strong{display:block;font:500 36px/1 var(--display);letter-spacing:-0.02em}
+.case .out span{display:block;margin-top:6px;font-size:14px;color:var(--ink-2)}
 
-/* how it goes */
-.how{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.timeline{position:relative;margin-top:8px}
-.weeks{display:grid;grid-template-columns:repeat(12,1fr);gap:0;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:13px;color:var(--ink-3)}
-.wk-ticks{display:grid;grid-template-columns:repeat(84,1fr);gap:3px;height:18px;margin:14px 0 26px}
-.wk-ticks i{background:var(--line);border-radius:2px}
-.wk-ticks i.on{background:var(--accent)}
-.tick-key{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);margin:-14px 0 26px}
-.tick-key i{width:3px;height:14px;border-radius:2px;background:var(--accent)}
-.phases{display:grid;grid-template-columns:2fr 5fr 2fr 2fr 1fr;gap:12px}
-.phase{padding-top:16px;border-top:2px solid var(--ink)}
-.phase.after{border-top-style:dashed;border-top-color:var(--ink-3)}
-.phase .w{font-size:13px;color:var(--ink-3)}
-.phase h3{font:500 19px/1.25 var(--ui);letter-spacing:-0.01em;margin:6px 0 8px}
-.phase p{font-size:14px;color:var(--ink-2)}
+/* industries */
+.ind{background:var(--navy);color:#fff}
+.ind .head p{color:rgba(255,255,255,.7)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tab{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--navy-line);background:transparent;color:rgba(255,255,255,.82);font:500 15px var(--ui);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s,border-color .2s}
+.tab:hover{border-color:rgba(255,255,255,.4)}
+.tab[aria-selected="true"]{background:#fff;color:var(--ink);border-color:#fff}
+.panel{--sq-r:28px;background:var(--navy-2);display:grid;grid-template-columns:1.1fr .9fr;overflow:hidden}
+.panel[hidden]{display:none}
+.p-text{padding:clamp(26px,3.2vw,48px)}
+.p-text h3{font-size:clamp(28px,2.8vw,40px)}
+.p-text > p{color:rgba(255,255,255,.74);margin-top:14px;max-width:520px}
+.p-list{margin-top:26px;list-style:none;padding:0;border-top:1px solid var(--navy-line)}
+.p-list li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--navy-line);font-size:16px;color:rgba(255,255,255,.9)}
+.p-list .ico{margin-top:3px;color:#8FB0FF}
+.p-fig{border-left:1px solid var(--navy-line);padding:clamp(26px,3.2vw,48px);display:flex;flex-direction:column;justify-content:flex-end;gap:20px}
+.p-fig .who{padding-top:20px;border-top:1px solid var(--navy-line)}
+.p-fig strong{display:block;font:500 clamp(64px,7vw,104px)/0.95 var(--display);letter-spacing:-0.04em}
+.p-fig span{display:block;margin-top:10px;color:rgba(255,255,255,.72);max-width:300px}
+.p-fig .who{font-size:14px;color:rgba(255,255,255,.56)}
 
-/* note */
-.note{display:grid;grid-template-columns:minmax(0,1fr);max-width:980px}
-.statement{font:300 clamp(28px,3.5vw,48px)/1.22 var(--serif);letter-spacing:-0.015em}
-.statement .w{color:#B8BDC4;transition:color .5s var(--ease)}
-.statement .w.lit{color:var(--ink)}
-.chip-ico{display:inline-grid;place-items:center;width:1.25em;height:.95em;vertical-align:-.08em;--sq-r:9px;background:var(--accent);color:#fff;margin:0 .08em}
-.chip-ico .ico{width:.55em;height:.55em;stroke-width:2}
-.sign{margin-top:28px;display:flex;align-items:center;gap:12px;font-size:15px;color:var(--ink-2)}
-.sign .av{width:40px;height:40px}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.steps::before{content:"";position:absolute;left:0;right:calc(25% - 24px);top:27px;height:2px;background:var(--blue)}
+.st{padding-right:24px;position:relative}
+.st .day{display:inline-flex;align-items:center;height:56px;padding:0 18px;border-radius:999px;background:#fff;border:2px solid var(--blue);font:500 15px var(--ui);color:var(--blue-deep);position:relative}
+.st h3{font:500 22px/1.25 var(--display);letter-spacing:-0.015em;margin-top:24px}
+.st p{margin-top:8px;color:var(--ink-2);font-size:15px;max-width:260px}
 
-/* start */
-.start{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,5vw,80px);align-items:start}
-.start h2{font-size:clamp(38px,4.6vw,64px)}
-.start .lead{margin-top:18px;color:var(--ink-2);max-width:420px}
-.contact-lines{margin-top:34px;display:grid;gap:12px;font-size:15px}
-.contact-lines a{display:inline-flex;gap:10px;align-items:center;text-decoration:none}
-.formcard{--sq-r:24px;background:#fff;border:1px solid var(--line);padding:28px}
-.field{display:grid;gap:8px;margin-bottom:20px;align-content:start}
+/* studio + careers */
+.studio{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.st-photo{--sq-r:28px;position:relative;min-height:520px;background:url(img/studio.jpg) 50% 40%/cover;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:30px}
+.st-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,16,36,.75),rgba(6,16,36,0) 58%)}
+.st-photo > *{position:relative}
+.st-photo h3{font-size:clamp(28px,2.8vw,40px)}
+.st-photo p{margin-top:10px;color:rgba(255,255,255,.84);max-width:440px}
+.jobs{--sq-r:28px;background:#fff;border:1px solid var(--line);padding:clamp(22px,2.6vw,36px);display:flex;flex-direction:column}
+.jobs h3{font-size:clamp(26px,2.4vw,32px)}
+.jobs > p{color:var(--ink-2);margin-top:8px;font-size:15px}
+.job{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.job:first-of-type{margin-top:18px;border-top:1px solid var(--line)}
+.job b{font-weight:500;font-size:17px}
+.job small{display:block;color:var(--ink-3);font-size:13px;margin-top:3px}
+.job .go{width:38px;height:38px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;transition:background .2s,color .2s}
+.job:hover .go{background:var(--ink);color:#fff}
+.jobs .more{margin-top:auto;padding-top:20px;font-size:14px;color:var(--ink-2)}
+
+/* offices */
+.offices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.office{--sq-r:22px;background:#fff;border:1px solid var(--line);padding:22px 24px}
+.office .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.office h3{font:500 22px/1.2 var(--display);letter-spacing:-0.01em}
+.office .clock{font:500 22px/1 var(--display);letter-spacing:-0.02em;color:var(--ink-2);white-space:nowrap}
+.office p{color:var(--ink-2);font-size:15px;margin-top:10px}
+.office .tag{margin-top:14px}
+
+/* contact */
+.contact{background:#fff;border-top:1px solid var(--line)}
+.ct{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,5vw,80px);align-items:start}
+.ct h2{font-size:clamp(36px,4.4vw,60px)}
+.ct .lead{color:var(--ink-2);margin-top:16px;max-width:420px}
+.next{margin-top:32px;list-style:none;padding:0;counter-reset:n;border-top:1px solid var(--line)}
+.next li{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.next li::before{counter-increment:n;content:counter(n);width:28px;height:28px;border-radius:50%;background:var(--blue-tint);color:var(--blue-deep);display:grid;place-items:center;font:600 13px var(--ui)}
+.next b{color:var(--ink);font-weight:500;display:block}
+.form{--sq-r:28px;background:var(--paper);border:1px solid var(--line);padding:clamp(20px,2.6vw,34px)}
+.field{display:grid;gap:8px;margin-bottom:18px;align-content:start}
 .field > span,.field legend{font-size:14px;font-weight:500}
 fieldset{border:0;padding:0}
 .choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .choice input{position:absolute;opacity:0}
-.choice span{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:15px;cursor:pointer;transition:border-color .2s var(--ease),background .2s var(--ease)}
-.choice input:checked + span{border-color:var(--ink);background:var(--ink);color:#fff}
-.choice input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
-.input{--sq-r:12px;width:100%;height:50px;padding:0 16px;border:1px solid var(--line);background:var(--paper);font:400 16px var(--ui);color:var(--ink)}
-textarea.input{height:120px;padding:14px 16px;resize:vertical}
-.input:focus-visible{outline:2px solid var(--ink);outline-offset:0;border-color:var(--ink)}
+.choice span{display:inline-flex;align-items:center;height:42px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:15px;cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
+.choice input:checked + span{background:var(--ink);border-color:var(--ink);color:#fff}
+.choice input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
+.input{--sq-r:12px;width:100%;height:50px;padding:0 16px;border:1px solid var(--line);background:#fff;font:400 16px var(--ui);color:var(--ink)}
+textarea.input{height:130px;padding:14px 16px;resize:vertical}
+.input:focus-visible{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .err{display:none;align-items:center;gap:6px;font-size:14px;color:#B3261E}
-.field.bad .input{border-color:#B3261E;background:#FFF7F6}
-.field.bad .err{display:flex}
-.form-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:8px;flex-wrap:wrap}
-.form-foot small{color:var(--ink-3);font-size:13px;max-width:280px}
-.spin{animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.sent{display:none;text-align:left}
-.sent .badge{--sq-r:14px;width:52px;height:52px;display:grid;place-items:center;background:var(--green-tint);color:var(--green);margin-bottom:22px}
+.field.bad .input{border-color:#B3261E;background:#FFF7F6}.field.bad .err{display:flex}
+.foot-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+.foot-row small{color:var(--ink-3);font-size:13px;max-width:300px}
+.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.sent{display:none}
+.form.done form{display:none}.form.done .sent{display:block}
+.sent .badge{--sq-r:14px;width:52px;height:52px;display:grid;place-items:center;background:var(--green-tint);color:var(--green);margin-bottom:20px}
 .sent .badge .ico{width:24px;height:24px}
-.sent h3{font-size:36px}
-.sent p{color:var(--ink-2);margin-top:10px;max-width:440px}
-.sent .kv{margin-top:24px;border-top:1px solid var(--line)}
-.formcard.is-sent form{display:none}
-.formcard.is-sent .sent{display:block}
+.sent h3{font-size:34px}.sent p{color:var(--ink-2);margin-top:10px;max-width:460px}
 
 /* footer */
-footer{background:var(--ink);color:#fff;padding:72px 0 0;overflow:hidden}
-.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:32px;font-size:15px}
-.foot h3{font:500 14px/1 var(--ui);color:rgba(255,255,255,.55);letter-spacing:0;margin-bottom:14px}
-.foot a{text-decoration:none;color:rgba(255,255,255,.9)}
-.foot a:hover{color:#fff;text-decoration:underline}
-.foot ul{list-style:none;padding:0;display:grid;gap:8px}
-.foot p{color:rgba(255,255,255,.7)}
-.credit{margin-top:40px;font-size:12px;color:rgba(255,255,255,.45)}
-.credit a{color:rgba(255,255,255,.6)}
-.wordmark{container-type:inline-size;margin-top:24px;height:min(17vw,230px);overflow:hidden}
-.wordmark span{display:block;font:300 calc(100cqi / (11 * 0.47))/0.82 var(--serif);letter-spacing:-0.04em;white-space:nowrap;color:#1F242C;margin-left:-.04em}
+footer{background:var(--navy);color:#fff;padding:72px 0 0;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;font-size:15px}
+.fgrid h3{font:500 14px/1 var(--ui);letter-spacing:0;color:rgba(255,255,255,.55);margin-bottom:14px}
+.fgrid ul{list-style:none;padding:0;display:grid;gap:9px}
+.fgrid a{text-decoration:none;color:rgba(255,255,255,.88)}.fgrid a:hover{color:#fff;text-decoration:underline}
+.fgrid p{color:rgba(255,255,255,.7);max-width:320px}
+.legal{margin-top:48px;padding-top:20px;border-top:1px solid var(--navy-line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.5)}
+.wordmark{container-type:inline-size;height:min(15vw,210px);overflow:hidden;margin-top:24px}
+.wordmark span{display:block;font:600 calc(100cqi / (11 * 0.56))/0.8 var(--display);letter-spacing:-0.05em;white-space:nowrap;color:#13284D}
 
 /* entrance */
-.rise{opacity:0;transform:translateY(12px);animation:rise .9s var(--ease) forwards}
-.rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.24s}
-.board-wrap.rise{transform:translateY(36px);animation-duration:1.2s;animation-delay:.3s}
+.rise{opacity:0;transform:translateY(14px);animation:rise .9s var(--ease) forwards}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.34s}
 @keyframes rise{to{opacity:1;transform:none}}
 
 /* responsive */
-@media (max-width:1020px){
-  .lanes{grid-template-columns:1fr 1fr}.lane:last-child{display:none}
-  .people{grid-template-columns:1fr 1fr}
-  .feature{grid-template-columns:1fr}.f-photo{min-height:420px}
-  .phases{grid-template-columns:1fr 1fr}
-  .start{grid-template-columns:1fr}
-  .foot{grid-template-columns:1fr 1fr}
+@media (max-width:1080px){
+  .links{display:none}.top .btn{display:none}.menu-btn{display:inline-flex}
+  .svc{grid-template-columns:1fr}.svc-intro{position:static}
+  .tb{grid-template-columns:1fr}.tb-photo{min-height:440px}
+  .cases{grid-template-columns:1fr 1fr}.cases .case:last-child{grid-column:1 / -1}
+  .panel{grid-template-columns:1fr}.p-fig{border-left:0;border-top:1px solid var(--navy-line)}
+  .studio{grid-template-columns:1fr}
+  .ct{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:720px){
-  .navlinks,.nav .btn-white.desk{display:none}
-  .menu-btn{display:inline-flex}
-  .hero{height:max(760px,100svh)}
-  .hero-copy{padding-top:120px}
-  .hero-bg{background-position:42% 30%}
-  .board-wrap{margin-top:36px}
-  .lanes{grid-template-columns:1fr}.lane:nth-child(2){display:none}
-  .week span:not(.on){display:none}
-  .sec-head{grid-template-columns:1fr;gap:16px;margin-bottom:36px}.sec-head p{justify-self:start}
-  .people{grid-template-columns:1fr}.person.big,.more-people{grid-column:auto}.person{min-height:0}
-  .more-people{flex-direction:column;align-items:flex-start}
-  .work{grid-template-columns:1fr}
-  .f-photo{min-height:360px}.f-photo .inset{left:14px;bottom:14px;width:calc(100% - 28px)}
-  .stage{min-height:0;padding:20px 14px}
-  .stats strong{font-size:32px}
-  .tick-key{display:none}
-  .weeks,.wk-ticks{display:none}
-  .phases{grid-template-columns:1fr}
+  .hero-copy{padding-top:130px;padding-bottom:36px}
+  .hero-bg{background-position:62% 60%}
+  .cells-in{grid-template-columns:1fr 1fr;padding:0}.cell:nth-child(3){border-left:0}.cell:nth-child(n+3){border-top:1px solid var(--navy-line)}
+  .cell,.cell:first-child{padding:18px 20px}
+  .head{grid-template-columns:1fr;gap:14px;margin-bottom:34px}.head p{justify-self:start}
+  .acc summary{grid-template-columns:30px 1fr auto;gap:10px}.acc .body{padding-left:40px}
+  .sum{grid-template-columns:1fr 1fr}.sum div:last-child{grid-column:1 / -1}
+  .cases{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:28px}.steps::before{display:none}
+  .tb-photo::after{background:linear-gradient(to top,rgba(6,16,36,.9),rgba(6,16,36,.55) 55%,rgba(6,16,36,0) 85%)}
+  .tb-photo ul{left:20px;right:20px;bottom:20px}
+  .st{padding-left:0}.st h3{margin-top:14px}
+  .offices{grid-template-columns:1fr}
   .two{grid-template-columns:1fr}
-  .formcard{padding:20px}
-  .foot{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .st-photo{min-height:420px}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
   .rise{opacity:1;transform:none}
-  .statement .w{color:var(--ink)}
 }
 </style>
 </head>
 <body>
 
-<header class="nav" aria-label="Site">
-  <a class="brand" href="#top" aria-label="Brain Works home">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff"/><path d="M16 7v18M16 9c-3.4 0-5.6 2.2-5.6 4.8-2 .5-3.4 2.2-3.4 4.3 0 2.6 2.1 4.9 4.9 4.9H16M16 9c3.4 0 5.6 2.2 5.6 4.8 2 .5 3.4 2.2 3.4 4.3 0 2.6-2.1 4.9-4.9 4.9H16" fill="none" stroke="#0E1116" stroke-width="2" stroke-linecap="round"/></svg>
-    Brain Works
-  </a>
-  <ul class="navlinks">
-    <li><a href="#team">The team</a></li>
-    <li><a href="#work">Work</a></li>
-    <li><a href="#how">How it goes</a></li>
-    <li><a href="#start">Contact</a></li>
-  </ul>
-  <a class="btn btn-white desk" href="#start">Tell us what you need</a>
-  <button class="btn btn-circle menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet" data-open><i data-i="menu"></i></button>
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="#home" aria-label="Brain Works home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2457E6"/><path d="M16 7v18M16 9c-3.4 0-5.6 2.2-5.6 4.8-2 .5-3.4 2.2-3.4 4.3 0 2.6 2.1 4.9 4.9 4.9H16M16 9c3.4 0 5.6 2.2 5.6 4.8 2 .5 3.4 2.2 3.4 4.3 0 2.6-2.1 4.9-4.9 4.9H16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      Brain Works
+    </a>
+    <ul class="links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#team">Dedicated teams</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#industries">Industries</a></li>
+      <li><a href="#company">Company</a></li>
+      <li><a href="#careers">Careers</a></li>
+    </ul>
+    <a class="btn btn-blue" href="#contact">Book a call</a>
+    <button class="btn btn-circle menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet" data-open><i data-i="menu"></i></button>
+  </div>
 </header>
 
 <div class="sheet" id="sheet" role="dialog" aria-label="Menu">
-  <div class="sheet-top">
-    <span class="brand" style="color:var(--ink)">Brain Works</span>
-    <button class="btn btn-circle btn-ink" type="button" aria-label="Close menu" data-close><i data-i="x"></i></button>
-  </div>
-  <nav aria-label="Mobile">
-    <a href="#team" data-close>The team</a><a href="#work" data-close>Work</a><a href="#how" data-close>How it goes</a><a href="#start" data-close>Contact</a>
-  </nav>
-  <a class="btn btn-accent" href="#start" data-close>Tell us what you need</a>
+  <div class="sheet-top"><span class="brand">Brain Works</span><button class="btn btn-circle btn-ink" type="button" aria-label="Close menu" data-close><i data-i="x"></i></button></div>
+  <nav aria-label="Mobile"><a href="#services" data-close>Services</a><a href="#team" data-close>Dedicated teams</a><a href="#work" data-close>Work</a><a href="#industries" data-close>Industries</a><a href="#company" data-close>Company</a><a href="#careers" data-close>Careers</a></nav>
+  <a class="btn btn-blue" href="#contact" data-close>Book a call</a>
 </div>
 
-<main id="top">
+<main id="home">
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-bg" role="img" aria-label="Green rolling hills and a footpath under a bright blue sky with clouds, mountains behind"></div>
+  <div class="hero-bg" role="img" aria-label="The Badshahi Mosque in Lahore at sunset, its walls lit up below an orange sky"></div>
   <div class="hero-copy">
-    <h1 id="hero-title" class="rise">Twelve people who build<br>the thing you keep describing.</h1>
-    <p class="hero-sub rise d1">Brain Works is a small studio of designers and engineers. You tell us what you need, we put named people on it, and every Friday you see it working.</p>
-    <div class="hero-cta rise d2">
-      <a class="btn btn-white" href="#start">Tell us what you need</a>
-      <a class="link" href="#team">Meet the twelve <i data-i="arrow-down"></i></a>
+    <p class="hero-tag rise"><i data-i="pin"></i>Lahore, with teams for the US and UK since 2014</p>
+    <h1 id="hero-title" class="rise d1">Dedicated engineering teams, built in Lahore.</h1>
+    <p class="lead rise d2">We put a full product team on your roadmap: designers, engineers and QA who work only on your product, in your hours, and stay with it for years.</p>
+    <div class="hero-cta rise d3">
+      <a class="btn btn-blue" href="#team">Build your team<i data-i="arrow-right"></i></a>
+      <a class="btn btn-ghost" href="#work">See our work</a>
     </div>
   </div>
+  <div class="cells rise d4"><div class="cells-in">
+    <div class="cell"><strong>186</strong><span>engineers, designers and QA in Lahore</span></div>
+    <div class="cell"><strong>71</strong><span>products shipped for US and UK clients</span></div>
+    <div class="cell"><strong>3.4 years</strong><span>how long the average client stays</span></div>
+    <div class="cell"><strong>Your hours</strong><span>teams shift to overlap your working day</span></div>
+  </div></div>
+</section>
 
-  <div class="board-wrap rise">
-    <div class="board sq" aria-label="This week in the studio">
-      <div class="board-in sq">
-        <div class="board-head">
-          <div><h2>This week in the studio</h2><p>5 client projects · 12 people · demo day Friday</p></div>
+<section class="clients" aria-label="Clients">
+  <div class="wrap">
+    <p>Teams we're building for right now</p>
+    <span class="wm a">Ledgerline</span><span class="wm b">Halden Clinics</span><span class="wm c">Pitchside</span><span class="wm d">fieldnote</span><span class="wm e">Carriva</span><span class="wm a">Northgate</span><span class="wm b">Openstall</span>
+  </div>
+</section>
+
+<section class="sec" id="services" aria-labelledby="svc-title">
+  <div class="wrap svc">
+    <div class="svc-intro">
+      <h2 id="svc-title">What your team can build.</h2>
+      <p>Every team is put together around the product, not a service menu. These are the six things our people do every day.</p>
+      <a class="btn btn-ink" href="#contact">Talk to an engineer</a>
+    </div>
+    <div class="acc">
+      <details open><summary><span class="n">01</span><h3>Web and mobile products</h3><span class="pm"><i data-i="plus"></i></span></summary>
+        <div class="body"><p>Customer apps on iOS, Android and the web, from the first clickable prototype to the store listing and every release after it.</p>
+        <div class="chips"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">React Native</span><span class="chip">Swift</span><span class="chip">Kotlin</span></div>
+        <p class="recent">Recent: <b>Pitchside</b>, a pitch booking app with 38,214 games booked in its first season</p></div></details>
+      <details><summary><span class="n">02</span><h3>AI and data</h3><span class="pm"><i data-i="plus"></i></span></summary>
+        <div class="body"><p>Search over your own documents, agents that file and route work, and the data pipelines underneath. Shipped inside your product, measured on real use.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">PostgreSQL</span><span class="chip">dbt</span><span class="chip">Airflow</span><span class="chip">Vector search</span></div>
+        <p class="recent">Recent: <b>Ledgerline</b>, matching 412 payouts to invoices overnight</p></div></details>
+      <details><summary><span class="n">03</span><h3>Cloud and DevOps</h3><span class="pm"><i data-i="plus"></i></span></summary>
+        <div class="body"><p>Infrastructure as code, deploys on every merge, and on-call that covers your night from our morning.</p>
+        <div class="chips"><span class="chip">AWS</span><span class="chip">Google Cloud</span><span class="chip">Terraform</span><span class="chip">Kubernetes</span><span class="chip">GitHub Actions</span></div></div></details>
+      <details><summary><span class="n">04</span><h3>Product and UX design</h3><span class="pm"><i data-i="plus"></i></span></summary>
+        <div class="body"><p>Research with your customers, flows, and design systems your engineers can actually build from. Designers sit in the same team, not a separate department.</p>
+        <div class="chips"><span class="chip">Figma</span><span class="chip">User research</span><span class="chip">Design systems</span><span class="chip">Prototyping</span></div></div></details>
+      <details><summary><span class="n">05</span><h3>QA and test automation</h3><span class="pm"><i data-i="plus"></i></span></summary>
+        <div class="body"><p>Manual testers who know your product and automated suites that run on every pull request, on real devices.</p>
+        <div class="chips"><span class="chip">Playwright</span><span class="chip">Cypress</span><span class="chip">Appium</span><span class="chip">k6</span></div></div></details>
+      <details><summary><span class="n">06</span><h3>Support and modernisation</h3><span class="pm"><i data-i="plus"></i></span></summary>
+        <div class="body"><p>We take over software someone else wrote, keep it running, then move it piece by piece to something your next hire will understand.</p>
+        <div class="chips"><span class="chip">.NET</span><span class="chip">PHP</span><span class="chip">Java</span><span class="chip">Legacy migration</span></div></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec team" id="team" aria-labelledby="team-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="team-title">A team that only works on your product.</h2>
+      <p>You choose the roles, interview every person, and run them like your own people. We handle hiring, payroll, laptops, leave and cover.</p>
+    </div>
+    <div class="tb">
+      <div class="tb-photo sq" role="img" aria-label="Four engineers working at a shared desk with laptops and monitors">
+        <ul>
+          <li><i data-i="check"></i><span><b>You interview everyone.</b> No one joins your team without your yes.</span></li>
+          <li><i data-i="check"></i><span><b>The same people every month.</b> Replacements only when you ask, with two weeks of overlap.</span></li>
+          <li><i data-i="check"></i><span><b>You own all of it.</b> Code, designs and accounts are yours from day one.</span></li>
+        </ul>
+      </div>
+      <div class="builder sq" id="builder">
+        <h3>Build your team</h3>
+        <p>Pick the roles you need. We'll come back with named people and their CVs within five working days.</p>
+        <div class="roles" id="roles"></div>
+        <div class="sum">
+          <div class="sq"><span>Team size</span><strong id="s-size">5</strong><small>people</small></div>
+          <div class="sq"><span>Indicative cost</span><strong id="s-cost">$24,600</strong><small>per month, all in</small></div>
+          <div class="sq"><span>Could start</span><strong id="s-start">Mon 22 Dec</strong><small>after interviews</small></div>
         </div>
-        <div class="lanes">
-          <div class="lane sq">
-            <h3>In progress <span>6</span></h3>
-            <div class="task"><span class="av a">AB</span><div><b>Amara</b> is redesigning checkout for Pitchside so a team can book a pitch in two taps<small>Pitchside · booking app</small></div></div>
-            <div class="task"><span class="av c">KS</span><div><b>Kenji</b> is wiring bank feeds into the Ledgerline close dashboard<small>Ledgerline · finance tool</small></div></div>
-            <div class="task"><span class="av b">IN</span><div><b>Ines</b> is writing the reminder texts Halden patients actually read<small>Halden Clinics · patient app</small></div></div>
-          </div>
-          <div class="lane sq">
-            <h3>Shipped this week <span>4</span></h3>
-            <div class="task"><span class="av e">TF</span><div><div class="ship"><b>Pitchside 1.4</b><span class="pill g"><i data-i="check"></i>Live</span></div>Approved by Apple in 26 hours<small>Tomás · Tuesday</small></div></div>
-            <div class="task"><span class="av d">PR</span><div><div class="ship"><b>Halden booking</b><span class="pill g"><i data-i="check"></i>Live</span></div>Cancel and rebook without calling<small>Priya · Wednesday</small></div></div>
-          </div>
-          <div class="lane sq">
-            <h3>Your project <span>Week 3 of 11</span></h3>
-            <p style="font-size:14px;line-height:1.4"><b>Fieldnote</b>, an inspection app for site surveyors</p>
-            <div class="ticks" aria-hidden="true"></div>
-            <div class="meta-row"><span>Shape</span><span>Build</span><span>Launch</span></div>
-            <div class="task" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><span class="av a">AB</span><div>Friday demo: offline photos and the first report export<small><span class="pill o">Demo booked</span></small></div></div>
-          </div>
-        </div>
+        <a class="btn btn-blue" href="#contact" id="send-team">Send this team to us<i data-i="arrow-right"></i></a>
+        <p class="note">Costs are indicative and include salaries, equipment, office and management.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="team" aria-labelledby="team-title">
+<section class="sec" id="work" aria-labelledby="work-title">
   <div class="wrap">
-    <div class="sec-head">
-      <h2 id="team-title">You work with people,<br><span>not an account manager.</span></h2>
-      <p>Every project gets a designer and two engineers from day one, and they stay until it ships. You'll have their names, their numbers and a standing Friday call.</p>
+    <div class="head">
+      <h2 id="work-title">Teams at work, and what they shipped.</h2>
+      <p>Three of the 71 products our teams have shipped. Each is still run by the team that built it.</p>
     </div>
-    <div class="people">
-      <article class="person big sq">
-        <blockquote>"Most clients arrive with a sketch and a deadline. Our job is to turn the sketch into something their customers use on day one, and to say no to the parts that won't matter."</blockquote>
-        <div class="who"><span class="av a">AB</span><div><h3>Amara Bello</h3><p class="role">Founder, leads design</p></div></div>
-      </article>
-      <article class="person sq"><span class="av c">KS</span><div><h3>Kenji Sato</h3><p class="role">Engineering lead</p></div><p class="now">Has shipped 41 apps to the App Store and remembers why each one got rejected.</p></article>
-      <article class="person sq"><span class="av b">IN</span><div><h3>Ines Navarro</h3><p class="role">Product designer</p></div><p class="now">Writes the words on every screen before she draws the screen.</p></article>
-      <article class="person sq"><span class="av e">TF</span><div><h3>Tomás Ferreira</h3><p class="role">Mobile engineer</p></div><p class="now">Swift and React Native. Tests on the oldest phone in the office first.</p></article>
-      <article class="person sq"><span class="av d">PR</span><div><h3>Priya Raman</h3><p class="role">Backend engineer</p></div><p class="now">Builds the boring parts that stop the 2am phone calls.</p></article>
-      <div class="more-people sq">
-        <div><b>And seven more</b><p style="color:var(--ink-2);font-size:14px">Two designers, four engineers and a project lead who keeps the Friday demos honest.</p></div>
-        <div class="stack" aria-hidden="true"><span class="av a">DC</span><span class="av c">OA</span><span class="av b">MR</span><span class="av e">YH</span><span class="av d">+3</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="work" aria-labelledby="work-title" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="work-title">What we've built<br><span>for people like you.</span></h2>
-      <p>Three of the 41 products we've shipped since 2017. Each started as a call where someone said "we need an app that…".</p>
-    </div>
-    <div class="work">
-      <article class="feature sq">
-        <div class="f-text">
-          <div class="client"><span class="app sq" style="background:#1F5C45"><i data-i="receipt"></i></span>Ledgerline · finance team tool · web</div>
+    <div class="cases">
+      <article class="case sq">
+        <div class="stage sq" aria-hidden="true"><div class="ui sq">
+          <h4>November close <span class="pill g"><i data-i="check"></i>Done</span></h4>
+          <div class="row"><span>Stripe payouts matched</span><b>412</b></div>
+          <div class="row"><span>Invoices needing a look</span><span class="pill o">3 to review</span></div>
+          <div class="row"><span>Overdue reminders sent</span><b>9</b></div></div></div>
+        <div class="meta"><div class="client"><span class="app sq" style="background:#1F5C45"><i data-i="receipt"></i></span>Ledgerline · finance tool · team of 6</div>
           <h3>Month-end close for a 30-person finance team</h3>
-          <p>Their close took nine working days of spreadsheets and chasing. We built a tool that matches every payout to its invoice overnight and leaves only the odd ones for a person.</p>
-          <div class="stats"><div><strong>2 days</strong><span>to close the month, was 9</span></div><div><strong>14 weeks</strong><span>from first call to launch</span></div></div>
-        </div>
-        <div class="f-photo sq" role="img" aria-label="A rocky peak above green alpine meadows and pine trees under a blue sky">
-          <div class="inset sq" aria-hidden="true">
-            <h4>November close <span class="pill g"><i data-i="check"></i>Done</span></h4>
-            <div class="row"><span>Stripe payouts matched</span><b>412</b></div>
-            <div class="row"><span>Invoices needing a look</span><span class="pill o">3 to review</span></div>
-            <div class="row"><span>Overdue reminders sent</span><b>9</b></div>
-          </div>
-        </div>
+          <div class="out"><div><strong>2 days</strong><span>to close the month, was 9</span></div></div></div>
       </article>
-
-      <article class="mini sq">
-        <div class="stage sq" aria-hidden="true">
-          <div class="squad sq">
-            <div class="squad-top"><div><b>Thursday 7-a-side</b><small>Hackney Marshes · 19:30</small></div><span class="pill g"><i data-i="check"></i>Pitch booked</span></div>
-            <div class="squad-row"><div class="stack"><span class="av a">JO</span><span class="av c">RK</span><span class="av b">SL</span><span class="av e">DM</span><span class="av d">AF</span><span class="av a">TB</span><span class="av c">NW</span><span class="av b">HC</span></div><span class="squad-n"><b>8</b> of 10 in</span></div>
-            <div class="squad-bar"><i style="width:80%"></i></div>
-          </div>
-        </div>
-        <div class="client"><span class="app sq" style="background:#E8590C"><i data-i="flag"></i></span>Pitchside · booking app · iOS and Android</div>
-        <h3>Book a pitch, fill the team</h3>
-        <div class="stats one"><div><strong>38,214</strong><span>games booked in the first season</span></div></div>
+      <article class="case sq">
+        <div class="stage sq" aria-hidden="true"><div class="ui sq">
+          <h4>Thursday 7-a-side <span class="pill g"><i data-i="check"></i>Booked</span></h4>
+          <p style="color:var(--ink-3);font-size:12px;margin:-4px 0 12px">Hackney Marshes · 19:30</p>
+          <div style="display:flex;justify-content:space-between;align-items:center"><div class="stack"><span class="av a">JO</span><span class="av c">RK</span><span class="av b">SL</span><span class="av e">DM</span><span class="av d">AF</span><span class="av a">TB</span></div><span><b>8</b> of 10 in</span></div>
+          <div class="bar"><i style="width:80%"></i></div></div></div>
+        <div class="meta"><div class="client"><span class="app sq" style="background:#C2410C"><i data-i="flag"></i></span>Pitchside · iOS and Android · team of 7</div>
+          <h3>Book a pitch, fill the team</h3>
+          <div class="out"><div><strong>38,214</strong><span>games booked in the first season</span></div></div></div>
       </article>
-
-      <article class="mini sq">
-        <div class="stage sq" aria-hidden="true">
-          <div class="appt sq">
-            <div class="appt-top"><span class="av c">IO</span><div><b>Tomorrow, 10:40</b><small>Dr Ifeoma Okafor · Halden Hackney</small></div></div>
-            <p class="sq">Bring your inhaler. Parking is free after 10.</p>
-            <div class="appt-btns"><span class="b1">I'll be there</span><span class="b2">Move it</span></div>
-          </div>
-        </div>
-        <div class="client"><span class="app sq" style="background:#2457B8"><i data-i="calendar"></i></span>Halden Clinics · patient app</div>
-        <h3>Appointments people turn up to</h3>
-        <div class="stats"><div><strong>−31%</strong><span>no-shows</span></div><div><strong>4.8</strong><span>App Store, 2,190 reviews</span></div></div>
+      <article class="case sq">
+        <div class="stage sq" aria-hidden="true"><div class="ui sq">
+          <h4>Tomorrow, 10:40 <span class="av c">IO</span></h4>
+          <p style="color:var(--ink-3);font-size:12px;margin:-4px 0 4px">Dr Ifeoma Okafor · Halden Hackney</p>
+          <div class="btn2"><span class="k">I'll be there</span><span class="l">Move it</span></div></div></div>
+        <div class="meta"><div class="client"><span class="app sq" style="background:#2457E6"><i data-i="calendar"></i></span>Halden Clinics · patient app · team of 5</div>
+          <h3>Appointments people turn up to</h3>
+          <div class="out"><div><strong>−31%</strong><span>no-shows after reminders moved in-app</span></div></div></div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="sec how" id="how" aria-labelledby="how-title">
+<section class="sec ind" id="industries" aria-labelledby="ind-title">
   <div class="wrap">
-    <div class="sec-head">
-      <h2 id="how-title">How eleven weeks<br><span>usually go.</span></h2>
-      <p>A typical first version takes eleven weeks. You see working software every Friday, and you can stop after any week and keep everything we've built.</p>
+    <div class="head">
+      <h2 id="ind-title">Where our teams know the rules.</h2>
+      <p>Regulated data, payments and patients each come with their own rules. These are the five industries where our people have worked longest.</p>
     </div>
-    <div class="timeline">
-      <div class="weeks" aria-hidden="true"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span><span>W9</span><span>W10</span><span>W11</span><span>After</span></div>
-      <div class="wk-ticks" aria-hidden="true"></div>
-      <p class="tick-key"><i aria-hidden="true"></i>Each orange tick is a Friday demo you can try on your phone</p>
-      <div class="phases">
-        <div class="phase"><span class="w">Weeks 1–2</span><h3>We listen, then sketch</h3><p>Calls with you and two of your customers. You get clickable screens by the end of week two.</p></div>
-        <div class="phase"><span class="w">Weeks 3–7</span><h3>We build it in front of you</h3><p>Real code from week three. Every Friday a demo you can try on your own phone, and a list of what changed.</p></div>
-        <div class="phase"><span class="w">Weeks 8–9</span><h3>We break it on purpose</h3><p>Old phones, bad signal, real data. Fixes before anyone outside sees it.</p></div>
-        <div class="phase"><span class="w">Weeks 10–11</span><h3>Launch</h3><p>Store listings, review, release.</p></div>
-        <div class="phase after"><span class="w">After</span><h3>We stay on call</h3><p>The same people, a few days a month. Most clients keep us for three years or more.</p></div>
+    <div class="tabs" role="tablist" aria-label="Industries" id="tabs"></div>
+    <div id="panels"></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="proc-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="proc-title">From first call to a team at work in three weeks.</h2>
+      <p>No long sales process. You talk to an engineering lead on day one and meet your people within the week.</p>
+    </div>
+    <div class="steps">
+      <div class="st"><span class="day">Day 1</span><h3>A call with an engineering lead</h3><p>Forty minutes about your product, your stack and the roles you're missing.</p></div>
+      <div class="st"><span class="day">Day 5</span><h3>Named people and their CVs</h3><p>A team proposal with real people, their past projects and a monthly cost.</p></div>
+      <div class="st"><span class="day">Days 6 to 14</span><h3>You interview them</h3><p>Technical and culture interviews, run your way. Swap anyone you're unsure about.</p></div>
+      <div class="st"><span class="day">Day 21</span><h3>Kick-off in your tools</h3><p>Your Slack, your Jira, your standups. First pull requests in week one.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec team" id="company" aria-labelledby="co-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="co-title">Lahore studio, offices where you are.</h2>
+      <p>Everyone who builds your product works from our Lahore studio. Account leads in London and Austin share your timezone.</p>
+    </div>
+    <div class="studio" id="careers">
+      <div class="st-photo sq" role="img" aria-label="The domes and minarets of the Badshahi Mosque in Lahore above the trees">
+        <h3>Built in Gulberg, Lahore</h3>
+        <p>Five floors, 186 people, a library, a cricket team that loses on Fridays, and a two-week mentoring programme for every new hire.</p>
+      </div>
+      <div class="jobs sq">
+        <h3>Join the studio</h3>
+        <p>Twelve open roles. Here are the ones we're hiring for most.</p>
+        <a class="job" href="mailto:careers@brainworks.studio?subject=Senior%20React%20Native%20engineer"><div><b>Senior React Native engineer</b><small>Lahore · full time · joins the Pitchside team</small></div><span class="go"><i data-i="arrow-up-right"></i></span></a>
+        <a class="job" href="mailto:careers@brainworks.studio?subject=Data%20engineer"><div><b>Data engineer</b><small>Lahore · full time · Python and dbt</small></div><span class="go"><i data-i="arrow-up-right"></i></span></a>
+        <a class="job" href="mailto:careers@brainworks.studio?subject=Product%20designer"><div><b>Product designer</b><small>Lahore · full time · mobile first</small></div><span class="go"><i data-i="arrow-up-right"></i></span></a>
+        <a class="job" href="mailto:careers@brainworks.studio?subject=QA%20automation%20engineer"><div><b>QA automation engineer</b><small>Lahore · full time · Playwright</small></div><span class="go"><i data-i="arrow-up-right"></i></span></a>
+        <p class="more">Don't see your role? Write to careers@brainworks.studio.</p>
       </div>
     </div>
+    <div class="offices">
+      <div class="office sq"><div class="t"><h3>Lahore</h3><span class="clock" data-tz="Asia/Karachi">--:--</span></div><p>Main Boulevard, Gulberg III, Lahore. Engineering, design and QA.</p><div class="tag"><span class="pill b">Studio · 186 people</span></div></div>
+      <div class="office sq"><div class="t"><h3>London</h3><span class="clock" data-tz="Europe/London">--:--</span></div><p>Shoreditch, London EC2. Account leads for UK and Europe. 020 7946 0418</p><div class="tag"><span class="pill b">Client office</span></div></div>
+      <div class="office sq"><div class="t"><h3>Austin</h3><span class="clock" data-tz="America/Chicago">--:--</span></div><p>East 6th Street, Austin, TX. Account leads for the Americas. 512-555-0147</p><div class="tag"><span class="pill b">Client office</span></div></div>
+    </div>
   </div>
 </section>
 
-<section class="sec" aria-label="A note from the founder">
-  <div class="wrap note">
-    <p class="statement" id="statement">We started Brain Works because good people kept getting hidden behind sales teams. Here you talk to the person <span class="chip-ico sq" aria-hidden="true"><i data-i="pen"></i></span> drawing your screens and the person writing your code, every week, until the thing you described is in your customers' hands.</p>
-    <div class="sign"><span class="av a">AB</span><span>Amara Bello, founder</span></div>
-  </div>
-</section>
-
-<section class="sec how" id="start" aria-labelledby="start-title" style="border-bottom:0">
-  <div class="wrap start">
+<section class="sec contact" id="contact" aria-labelledby="ct-title">
+  <div class="wrap ct">
     <div>
-      <h2 id="start-title">Tell us what<br>you need built.</h2>
-      <p class="lead">A few lines is plenty. Amara reads every one and replies within a working day, usually with questions, sometimes with a polite no.</p>
-      <div class="contact-lines">
-        <a href="mailto:hello@brainworks.studio"><i data-i="mail"></i>hello@brainworks.studio</a>
-        <a href="tel:+442079460418"><i data-i="phone"></i>020 7946 0418</a>
-      </div>
+      <h2 id="ct-title">Tell us what you're building.</h2>
+      <p class="lead">An engineering lead reads every message and replies within one working day, from London or Austin hours.</p>
+      <ol class="next">
+        <li><div><b>We reply within a day</b>with two or three questions, or a time to talk.</div></li>
+        <li><div><b>A 40-minute call</b>with the lead who would run your team.</div></li>
+        <li><div><b>Named people in five days</b>with CVs and a monthly cost you can plan around.</div></li>
+      </ol>
     </div>
-    <div class="formcard sq" id="formcard" data-state-anchor>
+    <div class="form sq" id="formcard">
       <form id="brief" novalidate>
-        <fieldset class="field">
-          <legend>What do you need?</legend>
+        <fieldset class="field"><legend>What do you need?</legend>
           <div class="choices">
-            <label class="choice"><input type="radio" name="need" value="app" checked><span>A new app</span></label>
-            <label class="choice"><input type="radio" name="need" value="site"><span>A website or web tool</span></label>
-            <label class="choice"><input type="radio" name="need" value="fix"><span>Fix one we already have</span></label>
+            <label class="choice"><input type="radio" name="need" value="team" checked><span>A dedicated team</span></label>
+            <label class="choice"><input type="radio" name="need" value="grow"><span>To grow a team we have</span></label>
             <label class="choice"><input type="radio" name="need" value="unsure"><span>Not sure yet</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="field">
-          <legend>Roughly what budget?</legend>
-          <div class="choices">
-            <label class="choice"><input type="radio" name="budget" value="1"><span>Under £40k</span></label>
-            <label class="choice"><input type="radio" name="budget" value="2" checked><span>£40k–£120k</span></label>
-            <label class="choice"><input type="radio" name="budget" value="3"><span>Over £120k</span></label>
-          </div>
-        </fieldset>
+          </div></fieldset>
         <div class="two">
-          <label class="field"><span>Your name</span><input class="input sq" name="name" autocomplete="name" required></label>
-          <label class="field" id="email-field"><span>Email</span><input class="input sq" name="email" type="email" autocomplete="email" required>
-            <span class="err" role="alert"><i data-i="alert"></i><span>That email is missing an @. We'll need it to reply.</span></span></label>
+          <label class="field"><span>Your name</span><input class="input sq" name="name" autocomplete="name"></label>
+          <label class="field"><span>Company</span><input class="input sq" name="company" autocomplete="organization"></label>
         </div>
-        <label class="field"><span>What should it do?</span><textarea class="input sq" name="msg" placeholder="We run 14 gyms and members book classes by phone. We want them to book, pay and get reminded in an app."></textarea></label>
-        <div class="form-foot">
-          <small>We reply from a real inbox. No newsletter, no sales sequence.</small>
-          <button class="btn btn-accent" type="submit" id="send"><span>Send to Amara</span><i data-i="arrow-right"></i></button>
-        </div>
+        <label class="field" id="email-field"><span>Work email</span><input class="input sq" name="email" type="email" autocomplete="email">
+          <span class="err" role="alert"><i data-i="alert"></i><span>That email is missing an @. We need it to reply.</span></span></label>
+        <label class="field"><span>What are you building?</span><textarea class="input sq" name="msg" id="msg" placeholder="We're a 40-person logistics company. Our driver app is built by one contractor and we need a team that can take it over."></textarea></label>
+        <div class="foot-row"><small>We reply from a real inbox. No newsletter, no sales sequence.</small>
+          <button class="btn btn-blue" type="submit" id="send"><span>Send message</span><i data-i="arrow-right"></i></button></div>
       </form>
       <div class="sent" aria-live="polite">
         <div class="badge sq"><i data-i="check"></i></div>
-        <h3>Got it. Amara has it.</h3>
-        <p>She'll reply by tomorrow evening, usually with three or four questions. If it's a fit, the next step is a 30-minute call with the people who'd build it.</p>
-        <div class="kv"><div class="row"><span>Reference</span><b>BW-2418</b></div><div class="row"><span>Reply by</span><b>Fri 6 Dec, 18:00</b></div></div>
+        <h3>Thanks. A lead has it.</h3>
+        <p>You'll hear from an engineering lead by tomorrow, usually with a couple of questions and a time to talk.</p>
       </div>
     </div>
   </div>
@@ -513,67 +557,98 @@ footer{background:var(--ink);color:#fff;padding:72px 0 0;overflow:hidden}
 
 <footer>
   <div class="wrap">
-    <div class="foot">
-      <div><h3>Brain Works</h3><p>A studio of twelve designers and engineers building apps and web tools for teams that need them done right.</p></div>
-      <div><h3>Studio</h3><ul><li><a href="#team">The team</a></li><li><a href="#work">Work</a></li><li><a href="#how">How it goes</a></li></ul></div>
-      <div><h3>Talk to us</h3><ul><li><a href="mailto:hello@brainworks.studio">hello@brainworks.studio</a></li><li><a href="tel:+442079460418">020 7946 0418</a></li><li><a href="#start">Send a brief</a></li></ul></div>
-      <div><h3>Hours</h3><p>Mon to Fri, 9:00 to 18:00 UK time. Demo day is Friday.</p></div>
+    <div class="fgrid">
+      <div><h3>Brain Works</h3><p>Dedicated product teams from Lahore for companies in the US and UK. Building software since 2014.</p></div>
+      <div><h3>Company</h3><ul><li><a href="#services">Services</a></li><li><a href="#team">Dedicated teams</a></li><li><a href="#work">Work</a></li><li><a href="#industries">Industries</a></li></ul></div>
+      <div><h3>Studio</h3><ul><li><a href="#company">Offices</a></li><li><a href="#careers">Careers</a></li><li><a href="#contact">Book a call</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="mailto:hello@brainworks.studio">hello@brainworks.studio</a></li><li><a href="mailto:careers@brainworks.studio">careers@brainworks.studio</a></li><li><a href="tel:+442079460418">020 7946 0418</a></li></ul></div>
     </div>
-    <p class="credit">© 2026 Brain Works</p>
+    <div class="legal"><span>© 2026 Brain Works</span><span>Lahore · London · Austin</span></div>
   </div>
   <div class="wordmark" aria-hidden="true"><span>Brain Works</span></div>
 </footer>
 
 <script src="squircle.js" defer></script>
 <script>
-// icons (Lucide paths, stroke 1.5)
+{
 const I={
- menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
- x:'<path d="M18 6 6 18M6 6l12 12"/>',
- check:'<path d="M20 6 9 17l-5-5"/>',
- "arrow-right":'<path d="M5 12h14M12 5l7 7-7 7"/>',
- "arrow-down":'<path d="M12 5v14M19 12l-7 7-7-7"/>',
- mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
- phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
- alert:'<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',
- loader:'<path d="M21 12a9 9 0 1 1-6.22-8.56"/>',
+ menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',check:'<path d="M20 6 9 17l-5-5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
+ "arrow-right":'<path d="M5 12h14M12 5l7 7-7 7"/>',"arrow-up-right":'<path d="M7 17 17 7M7 7h10v10"/>',
+ pin:'<path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+ alert:'<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',loader:'<path d="M21 12a9 9 0 1 1-6.22-8.56"/>',
  receipt:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/>',
  flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
  calendar:'<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
- pen:'<path d="M12 20h9"/><path d="M16.38 3.62a2.12 2.12 0 0 1 3 3L7.37 18.64a2 2 0 0 1-.86.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.86Z"/>'
+ card:'<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/>',heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+ bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>',
+ truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+ book:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>'
 };
-function paint(root){root.querySelectorAll('i[data-i]').forEach(el=>{const n=el.dataset.i;el.outerHTML=`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I[n]||''}</svg>`})}
-paint(document);
+const svg=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I[n]||''}</svg>`;
+const paint=r=>r.querySelectorAll('i[data-i]').forEach(e=>{e.outerHTML=svg(e.dataset.i)});
 
-// tick meters
-const t=document.querySelector('.ticks');t.innerHTML=Array.from({length:44},(_,i)=>`<i class="${i<12?'on':''}"></i>`).join('');
-const w=document.querySelector('.wk-ticks');w.innerHTML=Array.from({length:84},(_,i)=>`<i class="${i%7===4&&i<77?'on':''}"></i>`).join('');
-
-// mobile menu
+// header
+const top=document.getElementById('top');
+const onScroll=()=>top.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
 const sheet=document.getElementById('sheet'),openB=document.querySelector('[data-open]');
 openB.addEventListener('click',()=>{sheet.classList.add('open');openB.setAttribute('aria-expanded','true')});
 sheet.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{sheet.classList.remove('open');openB.setAttribute('aria-expanded','false')}));
 
-// statement reveal (word by word, follows scroll)
-const st=document.getElementById('statement');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-(function split(node){[...node.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(s=>{if(!s)return;if(/^\s+$/.test(s)){f.append(s)}else{const sp=document.createElement('span');sp.className='w';sp.textContent=s;f.append(sp)}});n.replaceWith(f)}})})(st);
-const words=[...st.querySelectorAll('.w')];
-function reveal(){const r=st.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*0.85-r.top)/(r.height+innerHeight*0.35)));const n=Math.round(p*words.length);words.forEach((el,i)=>el.classList.toggle('lit',reduce||i<n))}
-addEventListener('scroll',reveal,{passive:true});reveal();
+// team builder
+const ROLES=[
+ {k:'pm',n:'Product manager',d:'Runs the backlog with you',r:5200,v:1,max:2},
+ {k:'des',n:'Product designer',d:'Research, flows and UI',r:4600,v:1,max:3},
+ {k:'fe',n:'Frontend engineer',d:'React and Next.js',r:5000,v:1,max:6},
+ {k:'be',n:'Backend engineer',d:'APIs, data and integrations',r:5400,v:1,max:6},
+ {k:'mob',n:'Mobile engineer',d:'iOS and Android',r:5200,v:0,max:4},
+ {k:'qa',n:'QA engineer',d:'Manual and automated tests',r:3600,v:1,max:3},
+ {k:'ops',n:'DevOps engineer',d:'Cloud, CI and on-call',r:5800,v:0,max:2}
+];
+const roles=document.getElementById('roles');
+roles.innerHTML=ROLES.map((x,i)=>`<div class="role"><div><b>${x.n}</b><small>${x.d}</small></div><div class="step"><button type="button" data-i2="${i}" data-d="-1" aria-label="Fewer ${x.n}s">${svg('minus')}</button><output id="o${i}" aria-live="polite">${x.v}</output><button type="button" data-i2="${i}" data-d="1" aria-label="More ${x.n}s">${svg('plus')}</button></div></div>`).join('');
+const fmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+function startDate(n){const d=new Date();d.setDate(d.getDate()+14+Math.ceil(n/2));while(d.getDay()!==1)d.setDate(d.getDate()+1);return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}
+function upd(){const n=ROLES.reduce((a,x)=>a+x.v,0),c=ROLES.reduce((a,x)=>a+x.v*x.r,0);
+ document.getElementById('s-size').textContent=n;document.getElementById('s-cost').textContent=n?fmt.format(c):'$0';document.getElementById('s-start').textContent=n?startDate(n):'Pick a role';
+ ROLES.forEach((x,i)=>{document.getElementById('o'+i).textContent=x.v;roles.querySelector(`[data-i2="${i}"][data-d="-1"]`).disabled=x.v<=0;roles.querySelector(`[data-i2="${i}"][data-d="1"]`).disabled=x.v>=x.max})}
+roles.addEventListener('click',e=>{const b=e.target.closest('button[data-i2]');if(!b)return;const x=ROLES[+b.dataset.i2];x.v=Math.min(x.max,Math.max(0,x.v+ +b.dataset.d));upd()});
+upd();
+document.getElementById('send-team').addEventListener('click',()=>{const list=ROLES.filter(x=>x.v).map(x=>`${x.v} × ${x.n.toLowerCase()}`).join(', ');const m=document.getElementById('msg');if(list&&!m.value)m.value=`We'd like a team of ${list}. `});
 
-// brief form + states
-const form=document.getElementById('brief'),card=document.getElementById('formcard'),emailF=document.getElementById('email-field'),send=document.getElementById('send');
-function setPending(on){send.disabled=on;send.innerHTML=on?`<svg class="ico spin" viewBox="0 0 24 24" aria-hidden="true">${I.loader}</svg><span>Sending to Amara…</span>`:`<span>Send to Amara</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I['arrow-right']}</svg>`}
-form.addEventListener('submit',e=>{e.preventDefault();const em=form.email.value.trim();
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){emailF.classList.add('bad');form.email.focus();return}
-  emailF.classList.remove('bad');setPending(true);setTimeout(()=>{card.classList.add('is-sent')},1400)});
-form.email.addEventListener('input',()=>emailF.classList.remove('bad'));
-const state=new URLSearchParams(location.search).get('state');
-if(state){
-  if(state==='error'){form.name.value='Ama Mensah';form.email.value='ama.gymgroup.co.uk';emailF.classList.add('bad')}
-  if(state==='pending'){form.name.value='Ama Mensah';form.email.value='ama@northgate-gyms.co.uk';setPending(true)}
-  if(state==='signature'||state==='sent'){card.classList.add('is-sent')}
+// industries
+const IND=[
+ {k:'fin',n:'Fintech',i:'card',t:'Payments, lending and finance tools',p:'Our teams have built ledgers, reconciliation, KYC flows and card programmes, with the audit trails your compliance team will ask for.',l:['Reconciliation and month-end close','Open banking and card integrations','KYC and onboarding flows that pass review'],f:'14',fs:'fintech products shipped since 2016',w:'Including Ledgerline, a close tool for finance teams'},
+ {k:'health',n:'Healthcare',i:'heart',t:'Patient apps and clinic systems',p:'Booking, reminders, records and video visits, built to keep patient data where it belongs and to work on the oldest phone in the waiting room.',l:['Appointment booking and reminders','Patient records and consent','Secure messaging between clinics and patients'],f:'−31%',fs:'no-shows for Halden Clinics after reminders moved in-app',w:'GDPR and UK health-data practices built in'},
+ {k:'retail',n:'Retail and e-commerce',i:'bag',t:'Stores, marketplaces and loyalty',p:'Checkouts that convert on mobile, catalogues with hundreds of thousands of products, and loyalty programmes customers actually use.',l:['Headless storefronts and checkout','Marketplace seller tools','Loyalty, offers and push campaigns'],f:'9',fs:'marketplaces and stores run by our teams today',w:'Including Openstall, a market-stall ordering app'},
+ {k:'log',n:'Logistics',i:'truck',t:'Driver apps and fleet dashboards',p:'Apps that work with one bar of signal, route planning, proof of delivery and the dashboards dispatchers keep open all day.',l:['Driver apps that work offline','Dispatch and route planning','Proof of delivery and customer tracking'],f:'2.1M',fs:'deliveries a month through apps our teams built',w:'Including Carriva, a same-day courier platform'},
+ {k:'edu',n:'Education',i:'book',t:'Learning platforms and school tools',p:'Course platforms, assessment and the parent and teacher apps around them, built to handle exam-week traffic.',l:['Course and assessment platforms','Parent and teacher apps','Live classes and recordings'],f:'480k',fs:'students using platforms our teams maintain',w:'Across schools in the UK and US'}
+];
+const tabs=document.getElementById('tabs'),panels=document.getElementById('panels');
+tabs.innerHTML=IND.map((x,i)=>`<button class="tab" role="tab" id="t-${x.k}" aria-controls="p-${x.k}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${svg(x.i)}${x.n}</button>`).join('');
+panels.innerHTML=IND.map((x,i)=>`<div class="panel sq" role="tabpanel" id="p-${x.k}" aria-labelledby="t-${x.k}" ${i?'hidden':''}><div class="p-text"><h3>${x.t}</h3><p>${x.p}</p><ul class="p-list">${x.l.map(s=>`<li>${svg('check')}<span>${s}</span></li>`).join('')}</ul></div><div class="p-fig"><div><strong>${x.f}</strong><span>${x.fs}</span></div><span class="who">${x.w}</span></div></div>`).join('');
+function sel(i){tabs.querySelectorAll('.tab').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});panels.querySelectorAll('.panel').forEach((p,j)=>p.hidden=j!==i)}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)sel([...tabs.children].indexOf(b))});
+tabs.addEventListener('keydown',e=>{const bs=[...tabs.children],i=bs.indexOf(document.activeElement);if(i<0)return;let j=e.key==='ArrowRight'?(i+1)%bs.length:e.key==='ArrowLeft'?(i-1+bs.length)%bs.length:-1;if(j>=0){e.preventDefault();sel(j);bs[j].focus()}});
+
+// clocks
+const clocks=[...document.querySelectorAll('.clock')];
+function tick(){clocks.forEach(c=>{c.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:c.dataset.tz}).format(new Date())})}
+tick();setInterval(tick,30000);
+
+// form
+const form=document.getElementById('brief'),card=document.getElementById('formcard'),ef=document.getElementById('email-field'),send=document.getElementById('send');
+function pending(on){send.disabled=on;send.innerHTML=on?`<svg class="ico spin" viewBox="0 0 24 24" aria-hidden="true">${I.loader}</svg><span>Sending…</span>`:`<span>Send message</span>${svg('arrow-right')}`}
+form.addEventListener('submit',e=>{e.preventDefault();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email.value.trim())){ef.classList.add('bad');form.email.focus();return}ef.classList.remove('bad');pending(true);setTimeout(()=>card.classList.add('done'),1300)});
+form.email.addEventListener('input',()=>ef.classList.remove('bad'));
+const st=new URLSearchParams(location.search).get('state');
+if(st==='error'){form.name.value='Ama Mensah';form.email.value='ama.carriva.co.uk';ef.classList.add('bad')}
+if(st==='pending'){form.name.value='Ama Mensah';form.email.value='ama@carriva.co.uk';pending(true)}
+if(st==='sent'||st==='signature'){card.classList.add('done')}
+if(st==='empty'){ROLES.forEach(x=>x.v=0);upd()}
+if(st)document.getElementById(st==='empty'?'builder':'formcard').setAttribute('data-state-anchor','');
+
+paint(document);
 }
 </script>
 </body>
