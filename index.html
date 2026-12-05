@@ -73,7 +73,7 @@ p{text-wrap:pretty}
 .hero p.sub{margin-top:20px;max-width:470px;font-size:17px}
 .hero .btn{margin-top:30px}
 .stage{position:relative;--c:#1F6FEB}
-.panel{--sq-r:30px;position:relative;overflow:hidden;padding:14px;background:var(--c);transition:background .5s var(--ease)}
+.panel{--sq-r:22px;position:relative;overflow:hidden;padding:4px;background:#111316}
 .hero-card{--sq-r:18px;position:relative;font-size:15px;padding:24px 24px 20px !important;min-height:var(--hc-h,0px);background:#fff;padding:18px 18px 16px;box-shadow:0 30px 60px -28px rgba(20,40,80,.45),0 2px 6px rgba(20,40,80,.06);transition:opacity .35s var(--ease),transform .5s var(--ease)}
 .hero-card .hc-head b{font-size:18px}.hero-card .hc-head small{font-size:13px}.hero-card .msg{font-size:14.5px;padding:12px 15px;margin-top:10px}.hero-card .node{font-size:14px;padding:12px 14px}.hero-card .hc-foot{font-size:13px}.hero-card .kpi strong{font-size:28px}.hero-card .bars{height:104px}
 .hero-card.out{opacity:0;transform:translateY(10px)}
@@ -215,12 +215,15 @@ footer{border-top:1px solid var(--line);padding:52px 0 0;background:#fff}
 
 /* who */
 .who{display:grid;grid-template-columns:repeat(3,1fr);margin-top:52px;text-align:center}
-.who > div{padding:0 32px}
-.who > div + div{border-left:1px solid var(--line)}
-.who .wi{--sq-r:12px;width:52px;height:52px;display:grid;place-items:center;margin:0 auto 22px;border:1px solid #BFC3CA;color:var(--char)}
-.who .wi .ico{width:24px;height:24px;stroke-width:1.3}
+.who{gap:16px}
+.who > div{--sq-r:22px;padding:34px 28px 36px;background:var(--fl-bg)}
+.who > div:nth-child(1){--fl-bg:#E6F3E4;--fl:#3F8F4E}
+.who > div:nth-child(2){--fl-bg:#FFF2CC;--fl:#B7791F}
+.who > div:nth-child(3){--fl-bg:#E3ECFC;--fl:#2F5FD0}
+.who .wi{--sq-r:14px;width:56px;height:56px;display:grid;place-items:center;margin:0 auto 22px;background:var(--fl);color:#fff}
+.who .wi .ico{width:26px;height:26px;stroke-width:1.6}
 .who h3{font-size:18px}
-.who p{margin-top:12px;font-size:14.5px;line-height:1.8}
+.who p{margin-top:12px;font-size:14.5px;line-height:1.8;color:#4A4F57}
 .who-cta{margin-top:48px}
 
 /* about panel */
@@ -291,7 +294,7 @@ footer{border-top:1px solid var(--line);padding:52px 0 0;background:#fff}
   .fgrid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
-  .panel{--sq-r:24px;padding:10px}
+  .panel{--sq-r:21px;padding:3px}
   .hero-card{padding:18px 16px 16px !important}
     .caption{gap:18px}.caption button{font-size:22px}
   .glass{padding:28px 22px}.tools{justify-content:center}
@@ -299,7 +302,7 @@ footer{border-top:1px solid var(--line);padding:52px 0 0;background:#fff}
   .m-split{grid-template-columns:1fr}.m-list{border-right:0}.m-list .m-item:nth-child(n+3){display:none}
   .dash{grid-template-columns:1fr}.side{display:none}
   .k3 strong{font-size:16px}
-  .who{grid-template-columns:1fr;gap:36px}.who > div + div{border-left:0;border-top:1px solid var(--line);padding-top:36px}
+  .who{grid-template-columns:1fr;gap:14px}
   .facts{grid-template-columns:1fr 1fr}
   .ab-vis{min-height:400px}.ab-card{inset:0 0 70px 0}.gauge{right:12px}
   .card-story{padding:24px}
@@ -401,9 +404,9 @@ footer{border-top:1px solid var(--line);padding:52px 0 0;background:#fff}
     <h2 class="sec-title" id="who-title">Who we build for</h2>
     <p class="sec-sub">Teams that lose hours to copy and paste, and founders with a product idea that needs to ship.</p>
     <div class="who">
-      <div><span class="wi sq"><i data-i="workflow"></i></span><h3>Operations teams</h3><p>Invoices, onboarding, reporting and approvals moved out of inboxes and spreadsheets into automations with a log you can read.</p></div>
-      <div><span class="wi sq"><i data-i="headset"></i></span><h3>Support and sales teams</h3><p>AI agents that answer customers from your own help docs, qualify leads overnight and hand the tricky ones to a person.</p></div>
-      <div><span class="wi sq"><i data-i="layers"></i></span><h3>Founders building SaaS</h3><p>From a first version to paying customers: accounts, billing, an admin panel and the AI features your users will ask for.</p></div>
+      <div class="sq"><span class="wi sq"><i data-i="workflow"></i></span><h3>Operations teams</h3><p>Invoices, onboarding, reporting and approvals moved out of inboxes and spreadsheets into automations with a log you can read.</p></div>
+      <div class="sq"><span class="wi sq"><i data-i="headset"></i></span><h3>Support and sales teams</h3><p>AI agents that answer customers from your own help docs, qualify leads overnight and hand the tricky ones to a person.</p></div>
+      <div class="sq"><span class="wi sq"><i data-i="layers"></i></span><h3>Founders building SaaS</h3><p>From a first version to paying customers: accounts, billing, an admin panel and the AI features your users will ask for.</p></div>
     </div>
     <a class="btn sq who-cta" href="#talk">Connect with us<span class="tile sq"><i data-i="arrow-up-right"></i></span></a>
   </div>
