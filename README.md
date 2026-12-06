@@ -11,7 +11,7 @@ python3 -m http.server 8000
 ## Files
 
 - `index.html`: the whole site (HTML, CSS and a little vanilla JS)
-- Hero: a 3D dot-cloud brain drawn on a canvas. The dot pattern is precomputed from `img/brain.png` (supplied by the Brain Works team) and embedded in `index.html` as `DOTS`; each dot gets a depth on a curved surface, plus a sparse back side. It rotates toward the cursor, dots grow, shrink and fade with depth, twinkle, and morph into squares as a scan wave passes. Check the image's licence allows commercial use. Hidden on phones; still for reduced motion.
+- Hero: "Agent Core", a 3D particle swarm drawn on a canvas (no libraries). About 1,400 particles morph between four forms, each named in a caption under it: a sphere (core intelligence), a twisted torus coil (automation loops), a double helix (agents at work) and a spiral galaxy (built to scale). Three agent nodes in cyan, green and orange orbit on tilted rings with fading trails, reaching to the nearest particles with dotted links that carry pulses; faint lines join nearby particles. It rotates toward the cursor, dots shade and resize with depth, twinkle, and morph into squares as a scan wave passes. Hidden on phones; still for reduced motion; paused offscreen. `img/brain.png` is no longer used.
 - `squircle.css`, `squircle.js`: continuous-curve (squircle) corners, with a JS fallback for browsers without `corner-shape`
 
 ## Notes
