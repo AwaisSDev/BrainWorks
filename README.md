@@ -11,7 +11,7 @@ python3 -m http.server 8000
 ## Files
 
 - `index.html`: the whole site (HTML, CSS and a little vanilla JS)
-- `img/brain.webp` / `img/brain.png`: the hero brain image, supplied by the Brain Works team. If it came from a stock or AI-image site, make sure its licence allows commercial use. It's hidden on phones and floats gently on desktop.
+- Hero: a dot-matrix brain drawn on a canvas. The dot pattern is precomputed from `img/brain.png` (supplied by the Brain Works team) and embedded in `index.html` as `DOTS`, so the page never loads the image itself. Check the image's licence allows commercial use. Hidden on phones; a scan wave and a few firing dots animate on desktop and stay still for reduced motion.
 - `squircle.css`, `squircle.js`: continuous-curve (squircle) corners, with a JS fallback for browsers without `corner-shape`
 
 ## Notes
