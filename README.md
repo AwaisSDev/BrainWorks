@@ -16,7 +16,7 @@ python3 -m http.server 8000
 
 ## Notes
 
-- The design follows NETSOL's layout language: a clean white page, a bold charcoal headline with a blue last line, vertical stripe fields, frosted panels, and blue buttons with an arrow tile.
+- The design is a dark "midnight" theme: a near-black navy page with a faint grid and blue/violet aurora behind the hero, Sora headings with Inter body text, a blue-to-violet gradient for buttons and accents, gradient text for highlights, glass panels, a scrolling logo strip, and sections that fade up as they scroll into view. The theme lives in one block at the end of the `<style>` tag (`theme: midnight`), which overrides the original light styles above it.
 - The example builds (Northgate Supplies, Rota, the people in the inbox) are illustrations, not clients.
 - The contact form doesn't send anything yet. Wire `#cform` to your email or form service before launch.
 - You can preview its states with `?state=error`, `?state=pending` and `?state=sent`.
